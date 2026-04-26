@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Total Addressable Market</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #fafafa;
+      color: #18181b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      padding: 1.25rem 3rem;
+      display: flex; align-items: center; gap: 2.5rem;
+      border-bottom: 1px solid #f0f0f0;
+      background: #fff; position: sticky; top: 0; z-index: 50;
+    }
+    nav .brand { font-weight: 600; font-size: 0.95rem; color: #18181b; margin-right: auto; letter-spacing: -0.3px; }
+    nav a { color: #a1a1aa; text-decoration: none; font-size: 0.82rem; font-weight: 500; padding: 0.4rem 0; border-bottom: 1.5px solid transparent; transition: all 0.2s; }
+    nav a.active { color: #18181b; border-bottom-color: #18181b; }
+    nav a:hover { color: #18181b; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 4rem; }
+
+    .page-header { margin-bottom: 3.5rem; }
+    .page-header h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
+    .page-header p { color: #71717a; font-size: 0.9rem; font-weight: 400; }
+
+    .section { margin-bottom: 3rem; }
+    .section-label {
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1.2px; color: #a1a1aa; margin-bottom: 1.25rem;
+    }
+
+    /* TAM stats */
+    .tam-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e4e4e7; border-radius: 16px; overflow: hidden; margin-bottom: 3rem; }
+    .tam-item { background: #fff; padding: 2rem; }
+    .tam-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #a1a1aa; margin-bottom: 0.5rem; }
+    .tam-value { font-size: 2rem; font-weight: 700; letter-spacing: -1px; color: #18181b; }
+    .tam-sub { font-size: 0.78rem; color: #71717a; margin-top: 0.35rem; line-height: 1.5; }
+
+    /* Region cards */
+    .region-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #e4e4e7; border-radius: 16px; overflow: hidden; }
+    .region-card { background: #fff; padding: 2rem; }
+    .region-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem; }
+    .region-name { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.3px; }
+    .region-tag {
+      font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px;
+      padding: 0.2rem 0.5rem; border-radius: 4px;
+    }
+    .tag-sg { background: #fef3c7; color: #a16207; }
+    .tag-au { background: #dbeafe; color: #1d4ed8; }
+    .region-stats { display: flex; gap: 1.5rem; margin: 1rem 0 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid #f4f4f5; }
+    .rs-item {}
+    .rs-value { font-size: 0.85rem; font-weight: 600; color: #18181b; }
+    .rs-label { font-size: 0.65rem; color: #a1a1aa; margin-top: 0.1rem; }
+    .region-desc { font-size: 0.8rem; color: #71717a; line-height: 1.55; margin-bottom: 1.25rem; }
+
+    /* University list */
+    .uni-list { list-style: none; }
+    .uni-list li {
+      font-size: 0.8rem; color: #3f3f46; padding: 0.45rem 0;
+      border-bottom: 1px solid #fafafa;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .uni-list li:last-child { border-bottom: none; }
+    .uni-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; background: #d4d4d8; }
+    .uni-type { font-size: 0.65rem; color: #a1a1aa; margin-left: auto; white-space: nowrap; }
+    .uni-status { font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.15rem 0.4rem; border-radius: 3px; margin-left: 0.5rem; white-space: nowrap; }
+    .status-pipeline { background: #fef3c7; color: #a16207; }
+    .status-ready { background: #d1fae5; color: #065f46; }
+
+    /* Competitor tags */
+    .comp-tag { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.3px; padding: 0.12rem 0.4rem; border-radius: 3px; margin-left: auto; white-space: nowrap; }
+    .comp-gs { background: #18181b; color: #fff; }
+    .comp-pe { background: #eef2ff; color: #4338ca; }
+    .comp-ed { background: #fff7ed; color: #c2410c; }
+    .comp-none { background: #f4f4f5; color: #a1a1aa; }
+    .comp-turnitin { background: #fef2f2; color: #b91c1c; }
+
+    /* Legend */
+    .legend { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; padding: 0.75rem 1rem; background: #fff; border: 1px solid #f0f0f0; border-radius: 10px; }
+    .legend-item { display: flex; align-items: center; gap: 0.35rem; font-size: 0.7rem; color: #71717a; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+    /* Market share bars */
+    .share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #e4e4e7; border-radius: 16px; overflow: hidden; }
+    .share-item { background: #fff; padding: 1.75rem 2rem; }
+    .share-name { font-size: 0.82rem; font-weight: 500; color: #18181b; margin-bottom: 0.5rem; }
+    .share-sub { font-size: 0.7rem; color: #a1a1aa; margin-bottom: 0.75rem; }
+    .share-bar-track { height: 4px; background: #f4f4f5; border-radius: 2px; overflow: hidden; }
+    .share-bar-fill { height: 100%; border-radius: 2px; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .fill-1 { background: #18181b; }
+    .fill-2 { background: #6366f1; }
+    .fill-3 { background: #f59e0b; }
+    .fill-4 { background: #d4d4d8; }
+    .share-pct { font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; margin-top: 0.5rem; color: #18181b; }
+
+    /* Positioning card */
+    .position-card {
+      background: #18181b; border-radius: 16px; padding: 2.5rem; color: #fafafa;
+    }
+    .position-card h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 0.5rem; }
+    .position-card > p { font-size: 0.85rem; color: #a1a1aa; line-height: 1.65; margin-bottom: 1.5rem; }
+    .opp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .opp-item {
+      background: rgba(255,255,255,0.06); border-radius: 10px; padding: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .opp-item strong { font-size: 0.8rem; display: block; margin-bottom: 0.25rem; color: #e4e4e7; font-weight: 500; }
+    .opp-item span { font-size: 0.75rem; color: #71717a; line-height: 1.5; }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      nav { padding: 0.9rem 1.25rem; gap: 1.25rem; }
+      nav .brand { font-size: 0.85rem; }
+      nav a { font-size: 0.75rem; }
+      .container { padding: 2rem 1.25rem 3rem; }
+      .page-header { margin-bottom: 2.5rem; }
+      .page-header h1 { font-size: 1.4rem; }
+      .page-header p { font-size: 0.82rem; }
+      .tam-grid { grid-template-columns: 1fr; }
+      .region-grid { grid-template-columns: 1fr; }
+      .share-grid { grid-template-columns: 1fr; }
+      .region-card { padding: 1.5rem; }
+      .position-card { padding: 1.75rem; }
+      .opp-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 400px) {
+      nav { padding: 0.75rem 1rem; gap: 0.75rem; }
+      .container { padding: 1.5rem 1rem 2.5rem; }
+      .page-header h1 { font-size: 1.25rem; }
+      .tam-value { font-size: 1.5rem; }
+      .share-pct { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">Marking Assistant</span>
+    <a href="index.html">Competitor Analysis</a>
+    <a href="market.html" class="active">Market</a>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Total Addressable Market</h1>
+      <p>Market sizing for AI-assisted marking &amp; grading &mdash; Singapore &amp; Australia</p>
+    </div>
+
+    <!-- TAM / SAM / SOM -->
+    <div class="section">
+      <div class="section-label">Market Sizing</div>
+      <div class="tam-grid">
+        <div class="tam-item">
+          <div class="tam-label">TAM</div>
+          <div class="tam-value">$2.1B</div>
+          <div class="tam-sub">Global AI-assisted grading &amp; assessment market by 2027</div>
+        </div>
+        <div class="tam-item">
+          <div class="tam-label">SAM</div>
+          <div class="tam-value">$340M</div>
+          <div class="tam-sub">APAC higher ed &amp; K-12 AI marking segment (SG + AU focus)</div>
+        </div>
+        <div class="tam-item">
+          <div class="tam-label">SOM</div>
+          <div class="tam-value">$18M</div>
+          <div class="tam-sub">Achievable share in SG &amp; AU within 3 years at current trajectory</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Singapore & Australia -->
+    <div class="section">
+      <div class="section-label">Target Regions</div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-swatch" style="background:#18181b"></span>Gradescope / Turnitin</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#4338ca"></span>Pensieve</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#c2410c"></span>Edexia</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#b91c1c"></span>Turnitin (non-Gradescope)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#e4e4e7"></span>No AI grading tool</div>
+      </div>
+      <div class="region-grid">
+        <!-- Singapore -->
+        <div class="region-card">
+          <div class="region-header">
+            <div class="region-name">Singapore</div>
+            <span class="region-tag tag-sg">Priority</span>
+          </div>
+          <div class="region-stats">
+            <div class="rs-item"><div class="rs-value">6</div><div class="rs-label">Universities</div></div>
+            <div class="rs-item"><div class="rs-value">5</div><div class="rs-label">Polytechnics</div></div>
+            <div class="rs-item"><div class="rs-value">~95K</div><div class="rs-label">Uni students</div></div>
+            <div class="rs-item"><div class="rs-value">Low</div><div class="rs-label">AI adoption</div></div>
+          </div>
+          <div class="region-desc">Compact market with high digital maturity. Strong government push for EdTech adoption. Most institutions still use manual or basic grading tools.</div>
+          <ul class="uni-list">
+            <li><span class="uni-dot" style="background:#18181b"></span>National University of Singapore (NUS)<span class="comp-tag comp-gs">Gradescope</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#f59e0b"></span>Nanyang Technological University (NTU)<span class="uni-status status-pipeline">In Pipeline</span><span class="comp-tag comp-turnitin">Turnitin</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#18181b"></span>Singapore Management University (SMU)<span class="comp-tag comp-gs">Gradescope</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#22c55e"></span>Singapore University of Technology &amp; Design (SUTD)<span class="uni-status status-ready">Ready to Test</span><span class="comp-tag comp-none">None</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Singapore Institute of Technology (SIT)<span class="comp-tag comp-none">None</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Singapore University of Social Sciences (SUSS)<span class="comp-tag comp-none">None</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Singapore Polytechnic<span class="comp-tag comp-none">None</span><span class="uni-type">Polytechnic</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Ngee Ann Polytechnic<span class="comp-tag comp-none">None</span><span class="uni-type">Polytechnic</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Temasek Polytechnic<span class="comp-tag comp-none">None</span><span class="uni-type">Polytechnic</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Nanyang Polytechnic<span class="comp-tag comp-none">None</span><span class="uni-type">Polytechnic</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Republic Polytechnic<span class="comp-tag comp-none">None</span><span class="uni-type">Polytechnic</span></li>
+          </ul>
+        </div>
+
+        <!-- Australia -->
+        <div class="region-card">
+          <div class="region-header">
+            <div class="region-name">Australia</div>
+            <span class="region-tag tag-au">Expansion</span>
+          </div>
+          <div class="region-stats">
+            <div class="rs-item"><div class="rs-value">43</div><div class="rs-label">Universities</div></div>
+            <div class="rs-item"><div class="rs-value">Go8</div><div class="rs-label">Top tier</div></div>
+            <div class="rs-item"><div class="rs-value">~1.6M</div><div class="rs-label">Uni students</div></div>
+            <div class="rs-item"><div class="rs-value">Medium</div><div class="rs-label">AI adoption</div></div>
+          </div>
+          <div class="region-desc">Large higher ed market with Group of Eight research-intensive universities as key targets. Gradescope has some presence but penetration is limited outside Go8.</div>
+          <ul class="uni-list">
+            <li><span class="uni-dot" style="background:#18181b"></span>University of Melbourne<span class="comp-tag comp-gs">Gradescope</span><span class="uni-type">Go8</span></li>
+            <li><span class="uni-dot" style="background:#18181b"></span>University of Sydney<span class="comp-tag comp-gs">Gradescope</span><span class="uni-type">Go8</span></li>
+            <li><span class="uni-dot" style="background:#18181b"></span>Australian National University (ANU)<span class="comp-tag comp-gs">Gradescope</span><span class="uni-type">Go8</span></li>
+            <li><span class="uni-dot" style="background:#18181b"></span>University of Queensland (UQ)<span class="comp-tag comp-gs">Gradescope</span><span class="uni-type">Go8</span></li>
+            <li><span class="uni-dot" style="background:#18181b"></span>UNSW Sydney<span class="comp-tag comp-gs">Gradescope</span><span class="uni-type">Go8</span></li>
+            <li><span class="uni-dot" style="background:#18181b"></span>Monash University<span class="comp-tag comp-gs">Gradescope</span><span class="uni-type">Go8</span></li>
+            <li><span class="uni-dot" style="background:#18181b"></span>University of Western Australia (UWA)<span class="comp-tag comp-gs">Gradescope</span><span class="uni-type">Go8</span></li>
+            <li><span class="uni-dot" style="background:#b91c1c"></span>University of Adelaide<span class="comp-tag comp-turnitin">Turnitin</span><span class="uni-type">Go8</span></li>
+            <li><span class="uni-dot" style="background:#b91c1c"></span>University of Technology Sydney (UTS)<span class="comp-tag comp-turnitin">Turnitin</span><span class="uni-type">ATN</span></li>
+            <li><span class="uni-dot" style="background:#18181b"></span>RMIT University<span class="comp-tag comp-gs">Gradescope</span><span class="uni-type">ATN</span></li>
+            <li><span class="uni-dot" style="background:#b91c1c"></span>Curtin University<span class="comp-tag comp-turnitin">Turnitin</span><span class="uni-type">ATN</span></li>
+            <li><span class="uni-dot" style="background:#c2410c"></span>Queensland University of Technology (QUT)<span class="comp-tag comp-ed">Edexia</span><span class="uni-type">ATN</span></li>
+            <li><span class="uni-dot" style="background:#b91c1c"></span>Deakin University<span class="comp-tag comp-turnitin">Turnitin</span><span class="uni-type">IRU</span></li>
+            <li><span class="uni-dot" style="background:#4338ca"></span>Griffith University<span class="comp-tag comp-pe">Pensieve</span><span class="uni-type">IRU</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>La Trobe University<span class="comp-tag comp-none">None</span><span class="uni-type">IRU</span></li>
+            <li><span class="uni-dot" style="background:#b91c1c"></span>Macquarie University<span class="comp-tag comp-turnitin">Turnitin</span><span class="uni-type">IRU</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Western Sydney University<span class="comp-tag comp-none">None</span><span class="uni-type">IRU</span></li>
+            <li><span class="uni-dot" style="background:#b91c1c"></span>University of Wollongong<span class="comp-tag comp-turnitin">Turnitin</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>University of Newcastle<span class="comp-tag comp-none">None</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>University of Tasmania<span class="comp-tag comp-none">None</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#b91c1c"></span>Swinburne University<span class="comp-tag comp-turnitin">Turnitin</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Charles Sturt University<span class="comp-tag comp-none">None</span><span class="uni-type">Regional</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>James Cook University<span class="comp-tag comp-none">None</span><span class="uni-type">Regional</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>University of Canberra<span class="comp-tag comp-none">None</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#4338ca"></span>Flinders University<span class="comp-tag comp-pe">Pensieve</span><span class="uni-type">IRU</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Murdoch University<span class="comp-tag comp-none">None</span><span class="uni-type">IRU</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Bond University<span class="comp-tag comp-none">None</span><span class="uni-type">Private</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Australian Catholic University<span class="comp-tag comp-none">None</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Victoria University<span class="comp-tag comp-none">None</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#c2410c"></span>Edith Cowan University<span class="comp-tag comp-ed">Edexia</span><span class="uni-type">Public</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>University of Southern Queensland<span class="comp-tag comp-none">None</span><span class="uni-type">Regional</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Central Queensland University<span class="comp-tag comp-none">None</span><span class="uni-type">Regional</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Southern Cross University<span class="comp-tag comp-none">None</span><span class="uni-type">Regional</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Federation University<span class="comp-tag comp-none">None</span><span class="uni-type">Regional</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>University of New England<span class="comp-tag comp-none">None</span><span class="uni-type">Regional</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Charles Darwin University<span class="comp-tag comp-none">None</span><span class="uni-type">Regional</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>University of the Sunshine Coast<span class="comp-tag comp-none">None</span><span class="uni-type">Regional</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>Torrens University<span class="comp-tag comp-none">None</span><span class="uni-type">Private</span></li>
+            <li><span class="uni-dot" style="background:#d4d4d8"></span>University of Divinity<span class="comp-tag comp-none">None</span><span class="uni-type">Private</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Market Share in region -->
+    <div class="section">
+      <div class="section-label">Estimated Market Share &mdash; SG &amp; AU</div>
+      <div class="share-grid">
+        <div class="share-item">
+          <div class="share-name">Gradescope</div>
+          <div class="share-sub">Turnitin &middot; Present in Go8 &amp; NUS</div>
+          <div class="share-bar-track"><div class="share-bar-fill fill-1" style="width:55%"></div></div>
+          <div class="share-pct">55%</div>
+        </div>
+        <div class="share-item">
+          <div class="share-name">Pensieve</div>
+          <div class="share-sub">AI-first &middot; Limited APAC presence</div>
+          <div class="share-bar-track"><div class="share-bar-fill fill-2" style="width:12%"></div></div>
+          <div class="share-pct">12%</div>
+        </div>
+        <div class="share-item">
+          <div class="share-name">Edexia</div>
+          <div class="share-sub">Full suite &middot; Some AU traction</div>
+          <div class="share-bar-track"><div class="share-bar-fill fill-3" style="width:8%"></div></div>
+          <div class="share-pct">8%</div>
+        </div>
+        <div class="share-item">
+          <div class="share-name">Others</div>
+          <div class="share-sub">Manual &middot; In-house &middot; No AI tools</div>
+          <div class="share-bar-track"><div class="share-bar-fill fill-4" style="width:25%"></div></div>
+          <div class="share-pct">25%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Positioning -->
+    <div class="section">
+      <div class="section-label">Regional Strategy</div>
+      <div class="position-card">
+        <h3>APAC-first go-to-market</h3>
+        <p>Singapore as beachhead market (compact, high digital maturity, government EdTech incentives), then expand to Australian universities starting with ATN and IRU tiers where Gradescope penetration is weakest.</p>
+        <div class="opp-grid">
+          <div class="opp-item">
+            <strong>Singapore beachhead</strong>
+            <span>6 universities + 5 polytechnics &mdash; small enough to reach directly with pilot programs</span>
+          </div>
+          <div class="opp-item">
+            <strong>AU mid-tier opportunity</strong>
+            <span>ATN &amp; IRU universities lack Gradescope contracts &mdash; lower switching cost</span>
+          </div>
+          <div class="opp-item">
+            <strong>Price advantage</strong>
+            <span>Undercut Gradescope's enterprise pricing with per-seat model for budget-conscious institutions</span>
+          </div>
+          <div class="opp-item">
+            <strong>Teacher-first UX</strong>
+            <span>Red-ink annotation editing is a feature no competitor offers &mdash; strong demo hook</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

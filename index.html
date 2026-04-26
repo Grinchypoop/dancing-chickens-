@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competitor Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #fafafa;
+      color: #18181b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Nav */
+    nav {
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      border-bottom: 1px solid #f0f0f0;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    nav .brand { font-weight: 600; font-size: 0.95rem; color: #18181b; margin-right: auto; letter-spacing: -0.3px; }
+    nav a {
+      color: #a1a1aa;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.4rem 0;
+      border-bottom: 1.5px solid transparent;
+      transition: all 0.2s;
+    }
+    nav a.active { color: #18181b; border-bottom-color: #18181b; }
+    nav a:hover { color: #18181b; }
+
+    /* Layout */
+    .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 4rem; }
+
+    /* Header */
+    .page-header { margin-bottom: 3.5rem; }
+    .page-header h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
+    .page-header p { color: #71717a; font-size: 0.9rem; font-weight: 400; }
+
+    /* Section */
+    .section { margin-bottom: 3rem; }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #a1a1aa;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Cards grid */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e4e4e7; border-radius: 16px; overflow: hidden; }
+    .card {
+      background: #fff;
+      padding: 2rem;
+    }
+    .card-name { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 0.15rem; }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    .tag-leader { background: #f0fdf4; color: #15803d; }
+    .tag-growing { background: #fefce8; color: #a16207; }
+    .tag-established { background: #eff6ff; color: #1d4ed8; }
+
+    .card-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #f4f4f5;
+    }
+    .meta-item { }
+    .meta-value { font-size: 0.85rem; font-weight: 600; color: #18181b; }
+    .meta-label { font-size: 0.65rem; color: #a1a1aa; margin-top: 0.1rem; }
+
+    .feature-list { list-style: none; }
+    .feature-list li {
+      font-size: 0.82rem;
+      color: #3f3f46;
+      padding: 0.35rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .dot-yes { background: #22c55e; }
+    .dot-partial { background: #eab308; }
+    .dot-no { background: #ef4444; }
+
+    /* Comparison table */
+    .table-wrap {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #f0f0f0;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      text-align: left;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #a1a1aa;
+      padding: 1rem 1.5rem 0.75rem;
+      border-bottom: 1px solid #f4f4f5;
+    }
+    td {
+      font-size: 0.82rem;
+      padding: 0.7rem 1.5rem;
+      border-bottom: 1px solid #fafafa;
+      color: #3f3f46;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafafa; }
+    td .dot { display: inline-block; vertical-align: middle; margin-right: 0.35rem; }
+    td .detail { color: #a1a1aa; font-size: 0.75rem; margin-left: 0.15rem; }
+    .col-us { font-weight: 500; color: #18181b; }
+
+    /* Market share */
+    .share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #e4e4e7; border-radius: 16px; overflow: hidden; }
+    .share-item { background: #fff; padding: 1.75rem 2rem; }
+    .share-name { font-size: 0.82rem; font-weight: 500; color: #18181b; margin-bottom: 0.5rem; }
+    .share-sub { font-size: 0.7rem; color: #a1a1aa; margin-bottom: 0.75rem; }
+    .share-bar-track { height: 4px; background: #f4f4f5; border-radius: 2px; overflow: hidden; }
+    .share-bar-fill { height: 100%; border-radius: 2px; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .fill-1 { background: #18181b; }
+    .fill-2 { background: #6366f1; }
+    .fill-3 { background: #f59e0b; }
+    .fill-4 { background: #d4d4d8; }
+    .share-pct { font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; margin-top: 0.5rem; color: #18181b; }
+
+    /* Positioning */
+    .position-card {
+      background: #18181b;
+      border-radius: 16px;
+      padding: 2.5rem;
+      color: #fafafa;
+    }
+    .position-card h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 0.5rem; }
+    .position-card > p { font-size: 0.85rem; color: #a1a1aa; line-height: 1.65; margin-bottom: 1.5rem; }
+    .opp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .opp-item {
+      background: rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .opp-item strong { font-size: 0.8rem; display: block; margin-bottom: 0.25rem; color: #e4e4e7; font-weight: 500; }
+    .opp-item span { font-size: 0.75rem; color: #71717a; line-height: 1.5; }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      nav { padding: 0.9rem 1.25rem; gap: 1.25rem; }
+      nav .brand { font-size: 0.85rem; }
+      nav a { font-size: 0.75rem; }
+
+      .container { padding: 2rem 1.25rem 3rem; }
+      .page-header { margin-bottom: 2.5rem; }
+      .page-header h1 { font-size: 1.4rem; }
+      .page-header p { font-size: 0.82rem; }
+
+      .cards { grid-template-columns: 1fr; border-radius: 14px; }
+      .card { padding: 1.5rem; }
+      .card-meta { gap: 1rem; flex-wrap: wrap; }
+
+      .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table { min-width: 560px; }
+      th, td { padding: 0.6rem 1rem; }
+
+      .share-grid { grid-template-columns: 1fr; }
+      .share-item { padding: 1.25rem 1.5rem; }
+
+      .position-card { padding: 1.75rem; }
+      .opp-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      nav { padding: 0.75rem 1rem; gap: 0.75rem; }
+      .container { padding: 1.5rem 1rem 2.5rem; }
+      .page-header h1 { font-size: 1.25rem; }
+      .card { padding: 1.25rem; }
+      .card-name { font-size: 1rem; }
+      .share-pct { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">Marking Assistant</span>
+    <a href="index.html" class="active">Competitor Analysis</a>
+    <a href="market.html">Market</a>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Competitor Analysis</h1>
+      <p>AI-assisted marking &amp; grading landscape</p>
+    </div>
+
+    <!-- Competitors -->
+    <div class="section">
+      <div class="section-label">Competitors</div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-name">Gradescope</div>
+          <span class="card-tag tag-leader">Market Leader</span>
+          <div class="card-meta">
+            <div class="meta-item"><div class="meta-value">2014</div><div class="meta-label">Founded</div></div>
+            <div class="meta-item"><div class="meta-value">Turnitin</div><div class="meta-label">Parent</div></div>
+            <div class="meta-item"><div class="meta-value">UC Berkeley</div><div class="meta-label">Origin</div></div>
+          </div>
+          <ul class="feature-list">
+            <li><span class="dot dot-yes"></span>AI answer grouping</li>
+            <li><span class="dot dot-yes"></span>Handwritten OCR</li>
+            <li><span class="dot dot-yes"></span>Rubric workflows</li>
+            <li><span class="dot dot-yes"></span>Deep LMS integrations</li>
+            <li><span class="dot dot-yes"></span>Code auto-graders</li>
+            <li><span class="dot dot-partial"></span>Limited gen-AI marking</li>
+            <li><span class="dot dot-no"></span>No annotation overlay</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-name">Pensieve</div>
+          <span class="card-tag tag-growing">Growing</span>
+          <div class="card-meta">
+            <div class="meta-item"><div class="meta-value">2022</div><div class="meta-label">Founded</div></div>
+            <div class="meta-item"><div class="meta-value">AI-first</div><div class="meta-label">Approach</div></div>
+            <div class="meta-item"><div class="meta-value">Startup</div><div class="meta-label">Stage</div></div>
+          </div>
+          <ul class="feature-list">
+            <li><span class="dot dot-yes"></span>LLM marking engine</li>
+            <li><span class="dot dot-yes"></span>Answer key comparison</li>
+            <li><span class="dot dot-yes"></span>Handwriting recognition</li>
+            <li><span class="dot dot-partial"></span>Basic rubric support</li>
+            <li><span class="dot dot-no"></span>Limited LMS integrations</li>
+            <li><span class="dot dot-no"></span>No annotation editing</li>
+            <li><span class="dot dot-no"></span>No bulk PDF export</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-name">Edexia</div>
+          <span class="card-tag tag-established">Established</span>
+          <div class="card-meta">
+            <div class="meta-item"><div class="meta-value">2020</div><div class="meta-label">Founded</div></div>
+            <div class="meta-item"><div class="meta-value">Full Suite</div><div class="meta-label">Approach</div></div>
+            <div class="meta-item"><div class="meta-value">Series A</div><div class="meta-label">Stage</div></div>
+          </div>
+          <ul class="feature-list">
+            <li><span class="dot dot-yes"></span>AI auto-grading</li>
+            <li><span class="dot dot-yes"></span>Question bank</li>
+            <li><span class="dot dot-yes"></span>Analytics dashboard</li>
+            <li><span class="dot dot-partial"></span>Basic handwriting OCR</li>
+            <li><span class="dot dot-partial"></span>Partial LMS integration</li>
+            <li><span class="dot dot-no"></span>No visual annotation</li>
+            <li><span class="dot dot-no"></span>Weak open-ended marking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Comparison -->
+    <div class="section">
+      <div class="section-label">Feature Comparison</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Gradescope</th>
+              <th>Pensieve</th>
+              <th>Edexia</th>
+              <th>Us</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Handwriting OCR</td>
+              <td><span class="dot dot-yes"></span></td>
+              <td><span class="dot dot-yes"></span></td>
+              <td><span class="dot dot-partial"></span></td>
+              <td class="col-us"><span class="dot dot-yes"></span> Cloud Vision</td>
+            </tr>
+            <tr>
+              <td>LLM-based marking</td>
+              <td><span class="dot dot-partial"></span></td>
+              <td><span class="dot dot-yes"></span></td>
+              <td><span class="dot dot-yes"></span></td>
+              <td class="col-us"><span class="dot dot-yes"></span> Gemini 2.5</td>
+            </tr>
+            <tr>
+              <td>Annotation editing</td>
+              <td><span class="dot dot-no"></span></td>
+              <td><span class="dot dot-no"></span></td>
+              <td><span class="dot dot-no"></span></td>
+              <td class="col-us"><span class="dot dot-yes"></span> Konva overlay</td>
+            </tr>
+            <tr>
+              <td>Red-ink markups</td>
+              <td><span class="dot dot-no"></span></td>
+              <td><span class="dot dot-no"></span></td>
+              <td><span class="dot dot-no"></span></td>
+              <td class="col-us"><span class="dot dot-yes"></span></td>
+            </tr>
+            <tr>
+              <td>Bulk PDF export</td>
+              <td><span class="dot dot-yes"></span></td>
+              <td><span class="dot dot-no"></span></td>
+              <td><span class="dot dot-partial"></span></td>
+              <td class="col-us"><span class="dot dot-partial"></span> <span class="detail">In progress</span></td>
+            </tr>
+            <tr>
+              <td>Answer key upload</td>
+              <td><span class="dot dot-yes"></span></td>
+              <td><span class="dot dot-yes"></span></td>
+              <td><span class="dot dot-yes"></span></td>
+              <td class="col-us"><span class="dot dot-yes"></span></td>
+            </tr>
+            <tr>
+              <td>LMS integrations</td>
+              <td><span class="dot dot-yes"></span> <span class="detail">Deep</span></td>
+              <td><span class="dot dot-partial"></span></td>
+              <td><span class="dot dot-partial"></span></td>
+              <td class="col-us"><span class="dot dot-no"></span> <span class="detail">Planned</span></td>
+            </tr>
+            <tr>
+              <td>Pricing</td>
+              <td><span class="detail">Enterprise $$</span></td>
+              <td><span class="detail">Per-seat $</span></td>
+              <td><span class="detail">Per-seat $</span></td>
+              <td class="col-us"><span class="detail">TBD</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Market Share -->
+    <div class="section">
+      <div class="section-label">Estimated Market Share</div>
+      <div class="share-grid">
+        <div class="share-item">
+          <div class="share-name">Gradescope</div>
+          <div class="share-sub">Turnitin &middot; Enterprise &middot; Higher Ed</div>
+          <div class="share-bar-track"><div class="share-bar-fill fill-1" style="width:55%"></div></div>
+          <div class="share-pct">55%</div>
+        </div>
+        <div class="share-item">
+          <div class="share-name">Pensieve</div>
+          <div class="share-sub">AI-first &middot; Startup &middot; Growing</div>
+          <div class="share-bar-track"><div class="share-bar-fill fill-2" style="width:12%"></div></div>
+          <div class="share-pct">12%</div>
+        </div>
+        <div class="share-item">
+          <div class="share-name">Edexia</div>
+          <div class="share-sub">Full suite &middot; Series A &middot; Assessment</div>
+          <div class="share-bar-track"><div class="share-bar-fill fill-3" style="width:8%"></div></div>
+          <div class="share-pct">8%</div>
+        </div>
+        <div class="share-item">
+          <div class="share-name">Others</div>
+          <div class="share-sub">Manual tools &middot; In-house &middot; Fragmented</div>
+          <div class="share-bar-track"><div class="share-bar-fill fill-4" style="width:25%"></div></div>
+          <div class="share-pct">25%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Positioning -->
+    <div class="section">
+      <div class="section-label">Our Positioning</div>
+      <div class="position-card">
+        <h3>Teacher-in-the-loop AI marking</h3>
+        <p>No competitor offers editable red-ink annotation overlays on scanned papers. We combine OCR + LLM marking with a visual editing layer teachers actually want to use.</p>
+        <div class="opp-grid">
+          <div class="opp-item">
+            <strong>Annotation editing</strong>
+            <span>None of the three let teachers visually edit AI marks on the paper itself</span>
+          </div>
+          <div class="opp-item">
+            <strong>OCR + LLM pipeline</strong>
+            <span>Only Pensieve combines both, but without teacher override or visual feedback</span>
+          </div>
+          <div class="opp-item">
+            <strong>K-12 pricing gap</strong>
+            <span>Gradescope's enterprise model leaves smaller institutions underserved</span>
+          </div>
+          <div class="opp-item">
+            <strong>Regional markets</strong>
+            <span>All three are US/UK-focused with opportunity in underserved regions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
