@@ -83,6 +83,9 @@
     .status-trial { background: #fefce8; color: #a16207; }
     .status-pending { background: #eff6ff; color: #1d4ed8; }
     .status-prospect { background: #f4f4f5; color: #71717a; }
+    .status-caution { background: #fef2f2; color: #b91c1c; }
+    .status-not-yet { background: #f4f4f5; color: #71717a; }
+    .status-future { background: #fefce8; color: #a16207; }
 
     /* Department tags */
     .tag { display: inline-block; padding: 0.12rem 0.4rem; border-radius: 4px; font-size: 0.65rem; font-weight: 500; margin: 1px; letter-spacing: 0.2px; }
@@ -179,13 +182,13 @@
         </div>
         <div class="stat-item">
           <div class="stat-label">Awaiting Reply</div>
-          <div class="stat-value v-pending">6</div>
-          <div class="stat-sub">SMU Accountancy &amp; SCIS</div>
+          <div class="stat-value v-pending">7</div>
+          <div class="stat-sub">SMU, SIT</div>
         </div>
         <div class="stat-item">
           <div class="stat-label">Total Contacted</div>
-          <div class="stat-value v-total">8</div>
-          <div class="stat-sub">Across 3 universities</div>
+          <div class="stat-value v-total">9</div>
+          <div class="stat-sub">Across 4 universities</div>
         </div>
       </div>
     </div>
@@ -195,7 +198,7 @@
       <div class="section-label">All Contacts</div>
       <div class="table-wrap">
         <div class="table-header">
-          <h3>Professor Outreach Log <span class="table-count">&mdash; 8 contacts</span></h3>
+          <h3>Professor Outreach Log <span class="table-count">&mdash; 9 contacts</span></h3>
           <input type="text" class="search-box" id="searchOutreach" placeholder="Search contacts..." oninput="filterTable('outreachTable', this.value)">
         </div>
         <table id="outreachTable">
@@ -274,14 +277,22 @@
               <td style="color: #a1a1aa;">&mdash;</td>
               <td>Emailing now. Asst Prof of CS, SCIS. Machine Learning &amp; Statistical Learning.</td>
             </tr>
+            <tr>
+              <td><strong>Prof Vinod Prasad</strong></td>
+              <td>SIT</td>
+              <td><span class="tag tag-eng">Engineering</span></td>
+              <td><span class="status status-pending">Awaiting Reply</span></td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+              <td>Email sent.</td>
+            </tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- By University -->
+    <!-- By University — Autonomous -->
     <div class="section">
-      <div class="section-label">Breakdown by University</div>
+      <div class="section-label">Autonomous Universities</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -297,7 +308,7 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>NTU</strong></td>
+              <td><strong>NTU</strong><div style="font-size:0.7rem;color:#a1a1aa;">Nanyang Technological University</div></td>
               <td><span class="tag tag-physics">Physics</span></td>
               <td>1</td>
               <td style="color: #15803d; font-weight: 600;">1</td>
@@ -306,7 +317,7 @@
               <td style="font-weight: 600; color: #15803d;">$2,000</td>
             </tr>
             <tr>
-              <td><strong>SUTD</strong></td>
+              <td><strong>SUTD</strong><div style="font-size:0.7rem;color:#a1a1aa;">SG University of Technology &amp; Design</div></td>
               <td><span class="tag tag-physics">Physics</span> <span class="tag tag-is">Info Systems</span></td>
               <td>1</td>
               <td>0</td>
@@ -315,13 +326,121 @@
               <td style="color: #a1a1aa;">&mdash;</td>
             </tr>
             <tr>
-              <td><strong>SMU</strong></td>
+              <td><strong>SMU</strong><div style="font-size:0.7rem;color:#a1a1aa;">Singapore Management University</div></td>
               <td><span class="tag tag-acct">Accountancy</span> <span class="tag tag-cs">Computer Science</span> <span class="tag tag-is">Info Systems</span></td>
               <td>6</td>
               <td>0</td>
               <td>0</td>
               <td style="color: #1d4ed8; font-weight: 600;">6</td>
               <td style="color: #a1a1aa;">&mdash;</td>
+            </tr>
+            <tr>
+              <td><strong>SIT</strong><div style="font-size:0.7rem;color:#a1a1aa;">Singapore Institute of Technology</div></td>
+              <td><span class="tag tag-eng">Engineering</span></td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td style="color: #1d4ed8; font-weight: 600;">1</td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+            </tr>
+            <tr>
+              <td><strong>NUS</strong> <span class="status status-caution">Do Not Email Yet</span><div style="font-size:0.7rem;color:#a1a1aa;">National University of Singapore</div></td>
+              <td><span class="tag tag-physics">Physics</span></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+            </tr>
+            <tr>
+              <td><strong>SUSS</strong> <span class="status status-future">Maybe Future</span><div style="font-size:0.7rem;color:#a1a1aa;">SG University of Social Sciences</div></td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="padding: 1.25rem 1.5rem; border-top: 1px solid #f4f4f5; background: #fef2f2; border-radius: 0 0 16px 16px;">
+          <div style="font-size: 0.82rem; color: #b91c1c; line-height: 1.6;">
+            <strong>NUS &mdash; Competitor territory.</strong> A competitor is based at NUS. Do significantly more market research before considering any outreach. Understand who the competitor is, what they offer, which departments they serve, and where the gaps are before making contact.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- By University — Private -->
+    <div class="section">
+      <div class="section-label">Private Universities</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>University</th>
+              <th>Type</th>
+              <th>Contacts</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SIM</strong><div style="font-size:0.7rem;color:#a1a1aa;">SIM Global Education</div></td>
+              <td>Partner university model</td>
+              <td>0</td>
+              <td><span class="status status-not-yet">Not Started</span></td>
+              <td style="font-size:0.78rem;color:#71717a;">Partners with UoL, RMIT, UoW. Target programme directors. ~16,000 students.</td>
+            </tr>
+            <tr>
+              <td><strong>PSB Academy</strong></td>
+              <td>Partner university model</td>
+              <td>0</td>
+              <td><span class="status status-not-yet">Not Started</span></td>
+              <td style="font-size:0.78rem;color:#71717a;">Partners with Newcastle, La Trobe, Coventry for engineering programmes.</td>
+            </tr>
+            <tr>
+              <td><strong>James Cook University</strong><div style="font-size:0.7rem;color:#a1a1aa;">Australian university, SG campus</div></td>
+              <td>Full campus</td>
+              <td>0</td>
+              <td><span class="status status-not-yet">Not Started</span></td>
+              <td style="font-size:0.78rem;color:#71717a;">Own faculty on-ground. IT, Psychology, Business, Aquaculture.</td>
+            </tr>
+            <tr>
+              <td><strong>Curtin Singapore</strong><div style="font-size:0.7rem;color:#a1a1aa;">Curtin University, SG campus</div></td>
+              <td>Full campus</td>
+              <td>0</td>
+              <td><span class="status status-not-yet">Not Started</span></td>
+              <td style="font-size:0.78rem;color:#71717a;">Engineering, Computing, Business programmes.</td>
+            </tr>
+            <tr>
+              <td><strong>SP Jain</strong><div style="font-size:0.7rem;color:#a1a1aa;">SP Jain School of Global Management</div></td>
+              <td>Full campus</td>
+              <td>0</td>
+              <td><span class="status status-not-yet">Not Started</span></td>
+              <td style="font-size:0.78rem;color:#71717a;">Business &amp; data science focus. Multi-city model (SG, Mumbai, Dubai, Sydney).</td>
+            </tr>
+            <tr>
+              <td><strong>Kaplan</strong><div style="font-size:0.7rem;color:#a1a1aa;">Kaplan Higher Education</div></td>
+              <td>Partner university model</td>
+              <td>0</td>
+              <td><span class="status status-not-yet">Not Started</span></td>
+              <td style="font-size:0.78rem;color:#71717a;">Partners with Murdoch, UCD, Northumbria. Business, IT, Law.</td>
+            </tr>
+            <tr>
+              <td><strong>MDIS</strong><div style="font-size:0.7rem;color:#a1a1aa;">Management Development Institute of SG</div></td>
+              <td>Partner university model</td>
+              <td>0</td>
+              <td><span class="status status-not-yet">Not Started</span></td>
+              <td style="font-size:0.78rem;color:#71717a;">Engineering, IT, Business, Health Sciences programmes.</td>
+            </tr>
+            <tr>
+              <td><strong>ERC Institute</strong></td>
+              <td>Private</td>
+              <td>0</td>
+              <td><span class="status status-not-yet">Not Started</span></td>
+              <td style="font-size:0.78rem;color:#71717a;">Business &amp; entrepreneurship focused.</td>
             </tr>
           </tbody>
         </table>
@@ -375,8 +494,8 @@
             <span>Dr Ho is paid in Physics. Target Math, CS, and other SPMS departments next.</span>
           </div>
           <div class="action-item">
-            <strong>NUS outreach</strong>
-            <span>Largest physics department in SG. #1 priority prospect &mdash; identify key contacts.</span>
+            <strong>NUS &mdash; research first, do NOT email</strong>
+            <span>Competitor lives here. Do thorough market research first &mdash; identify who the competitor is, what they offer, which profs they work with, and where the gaps are before any outreach.</span>
           </div>
         </div>
       </div>

@@ -78,6 +78,9 @@
     .tag-leader { background: #f0fdf4; color: #15803d; }
     .tag-growing { background: #fefce8; color: #a16207; }
     .tag-established { background: #eff6ff; color: #1d4ed8; }
+    .tag-yc { background: #f5f3ff; color: #6d28d9; }
+    .tag-essay { background: #fdf2f8; color: #be185d; }
+    .tag-local { background: #fef2f2; color: #b91c1c; }
 
     .card-meta {
       display: flex;
@@ -182,7 +185,7 @@
       .card-meta { gap: 1rem; flex-wrap: wrap; }
 
       .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      table { min-width: 560px; }
+      table { min-width: 800px; }
       th, td { padding: 0.6rem 1rem; }
 
       .share-grid { grid-template-columns: 1fr; }
@@ -261,20 +264,99 @@
 
         <div class="card">
           <div class="card-name">Edexia</div>
-          <span class="card-tag tag-established">Established</span>
+          <span class="card-tag tag-yc">YC Startup &middot; ~3 yrs</span>
           <div class="card-meta">
-            <div class="meta-item"><div class="meta-value">2020</div><div class="meta-label">Founded</div></div>
-            <div class="meta-item"><div class="meta-value">Full Suite</div><div class="meta-label">Approach</div></div>
-            <div class="meta-item"><div class="meta-value">Series A</div><div class="meta-label">Stage</div></div>
+            <div class="meta-item"><div class="meta-value">~2023</div><div class="meta-label">Founded</div></div>
+            <div class="meta-item"><div class="meta-value">VCE/IB</div><div class="meta-label">Focus</div></div>
+            <div class="meta-item"><div class="meta-value">Australia</div><div class="meta-label">Market</div></div>
           </div>
           <ul class="feature-list">
-            <li><span class="dot dot-yes"></span>AI auto-grading</li>
-            <li><span class="dot dot-yes"></span>Question bank</li>
-            <li><span class="dot dot-yes"></span>Analytics dashboard</li>
-            <li><span class="dot dot-partial"></span>Basic handwriting OCR</li>
-            <li><span class="dot dot-partial"></span>Partial LMS integration</li>
-            <li><span class="dot dot-no"></span>No visual annotation</li>
-            <li><span class="dot dot-no"></span>Weak open-ended marking</li>
+            <li><span class="dot dot-yes"></span>VCAA-specific rubrics &amp; text knowledge</li>
+            <li><span class="dot dot-yes"></span>81.2% exact match with teachers</li>
+            <li><span class="dot dot-yes"></span>Calibrates to teacher style</li>
+            <li><span class="dot dot-yes"></span>Voice notes &amp; personalization</li>
+            <li><span class="dot dot-yes"></span>AI detection &amp; rewrite cycles</li>
+            <li><span class="dot dot-yes"></span>Australian servers, SOC2</li>
+            <li><span class="dot dot-partial"></span>Mainly English essays only</li>
+            <li><span class="dot dot-no"></span>No handwriting/OCR</li>
+            <li><span class="dot dot-no"></span>Few LMS integrations</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-name">CoGrader</div>
+          <span class="card-tag tag-essay">Essay Focused</span>
+          <div class="card-meta">
+            <div class="meta-item"><div class="meta-value">~$19/mo</div><div class="meta-label">Price</div></div>
+            <div class="meta-item"><div class="meta-value">Google CR</div><div class="meta-label">Integration</div></div>
+            <div class="meta-item"><div class="meta-value">Teachers</div><div class="meta-label">Target</div></div>
+          </div>
+          <ul class="feature-list">
+            <li><span class="dot dot-yes"></span>Rubric-based essay grading</li>
+            <li><span class="dot dot-yes"></span>Google Classroom native</li>
+            <li><span class="dot dot-yes"></span>Common Core + custom rubrics</li>
+            <li><span class="dot dot-yes"></span>Editable feedback</li>
+            <li><span class="dot dot-yes"></span>Analytics</li>
+            <li><span class="dot dot-partial"></span>Writing/essays only</li>
+            <li><span class="dot dot-no"></span>No handwriting support</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-name">EssayGrader.ai</div>
+          <span class="card-tag tag-essay">Essay Focused</span>
+          <div class="card-meta">
+            <div class="meta-item"><div class="meta-value">~$7-10/mo</div><div class="meta-label">Price</div></div>
+            <div class="meta-item"><div class="meta-value">Essays</div><div class="meta-label">Focus</div></div>
+            <div class="meta-item"><div class="meta-value">Popular</div><div class="meta-label">Adoption</div></div>
+          </div>
+          <ul class="feature-list">
+            <li><span class="dot dot-yes"></span>Detailed AI feedback</li>
+            <li><span class="dot dot-yes"></span>Custom rubric support</li>
+            <li><span class="dot dot-yes"></span>Bulk processing</li>
+            <li><span class="dot dot-yes"></span>Editable AI output</li>
+            <li><span class="dot dot-yes"></span>Free tier available</li>
+            <li><span class="dot dot-partial"></span>Primarily essays</li>
+            <li><span class="dot dot-no"></span>No handwriting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other Notable Competitors -->
+    <div class="section">
+      <div class="section-label">Other Notable Competitors</div>
+      <div class="cards" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="card">
+          <div class="card-name">GPTZero</div>
+          <span class="card-tag tag-growing">Dual-Use</span>
+          <ul class="feature-list">
+            <li><span class="dot dot-yes"></span>AI detection</li>
+            <li><span class="dot dot-partial"></span>Grading features</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-name">Marking.ai</div>
+          <span class="card-tag tag-growing">Growing</span>
+          <ul class="feature-list">
+            <li><span class="dot dot-yes"></span>AI marking</li>
+            <li><span class="dot dot-partial"></span>General purpose</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-name">Brisk Teaching</div>
+          <span class="card-tag tag-growing">Extension</span>
+          <ul class="feature-list">
+            <li><span class="dot dot-yes"></span>Browser extension</li>
+            <li><span class="dot dot-partial"></span>Lightweight</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-name">Mark My Words / Rubric IQ</div>
+          <span class="card-tag tag-local">Australia</span>
+          <ul class="feature-list">
+            <li><span class="dot dot-yes"></span>Local curriculum</li>
+            <li><span class="dot dot-partial"></span>Handwriting (some)</li>
           </ul>
         </div>
       </div>
@@ -282,74 +364,119 @@
 
     <!-- Feature Comparison -->
     <div class="section">
-      <div class="section-label">Feature Comparison</div>
+      <div class="section-label">Feature Comparison &mdash; Essay / Writing Grading</div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Feature</th>
+              <th>Aspect</th>
               <th>Gradescope</th>
               <th>Pensieve</th>
               <th>Edexia</th>
+              <th>CoGrader</th>
+              <th>EssayGrader</th>
               <th>Us</th>
             </tr>
           </thead>
           <tbody>
             <tr>
+              <td>Best For</td>
+              <td><span class="detail">Large classes, multi-format (STEM/handwritten)</span></td>
+              <td><span class="detail">AI-first marking, answer key comparison</span></td>
+              <td><span class="detail">VCE/IB English, Australian schools</span></td>
+              <td><span class="detail">Individual teachers, Google Classroom essays</span></td>
+              <td><span class="detail">Essay grading at scale, teachers</span></td>
+              <td class="col-us"><span class="detail">STEM/physics, handwritten papers, teacher-in-loop</span></td>
+            </tr>
+            <tr>
+              <td>Curriculum Alignment</td>
+              <td><span class="dot dot-yes"></span> <span class="detail">Custom rubrics</span></td>
+              <td><span class="dot dot-partial"></span></td>
+              <td><span class="dot dot-yes"></span> <span class="detail">VCAA-specific</span></td>
+              <td><span class="dot dot-yes"></span> <span class="detail">Common Core + custom</span></td>
+              <td><span class="dot dot-yes"></span> <span class="detail">Custom rubrics</span></td>
+              <td class="col-us"><span class="dot dot-yes"></span> <span class="detail">Answer key + rubric</span></td>
+            </tr>
+            <tr>
+              <td>Accuracy</td>
+              <td><span class="detail">High consistency via AI grouping</span></td>
+              <td><span class="detail">LLM-based</span></td>
+              <td><span class="detail">81.2% exact match w/ teachers</span></td>
+              <td><span class="detail">High for writing</span></td>
+              <td><span class="detail">90%+ time savings claimed</span></td>
+              <td class="col-us"><span class="detail">Gemini 2.5 + teacher override</span></td>
+            </tr>
+            <tr>
+              <td>Teacher Control</td>
+              <td><span class="dot dot-yes"></span> <span class="detail">Rubric, manual overrides</span></td>
+              <td><span class="dot dot-partial"></span></td>
+              <td><span class="dot dot-yes"></span> <span class="detail">Edit, voice notes, learns style</span></td>
+              <td><span class="dot dot-yes"></span> <span class="detail">Editable feedback</span></td>
+              <td><span class="dot dot-yes"></span> <span class="detail">Editable AI output</span></td>
+              <td class="col-us"><span class="dot dot-yes"></span> <span class="detail">Annotation overlay + edit</span></td>
+            </tr>
+            <tr>
               <td>Handwriting OCR</td>
               <td><span class="dot dot-yes"></span></td>
               <td><span class="dot dot-yes"></span></td>
-              <td><span class="dot dot-partial"></span></td>
+              <td><span class="dot dot-no"></span></td>
+              <td><span class="dot dot-no"></span></td>
+              <td><span class="dot dot-no"></span></td>
               <td class="col-us"><span class="dot dot-yes"></span> Cloud Vision</td>
             </tr>
             <tr>
-              <td>LLM-based marking</td>
-              <td><span class="dot dot-partial"></span></td>
-              <td><span class="dot dot-yes"></span></td>
-              <td><span class="dot dot-yes"></span></td>
-              <td class="col-us"><span class="dot dot-yes"></span> Gemini 2.5</td>
-            </tr>
-            <tr>
-              <td>Annotation editing</td>
+              <td>Red-ink Annotations</td>
+              <td><span class="dot dot-no"></span></td>
+              <td><span class="dot dot-no"></span></td>
               <td><span class="dot dot-no"></span></td>
               <td><span class="dot dot-no"></span></td>
               <td><span class="dot dot-no"></span></td>
               <td class="col-us"><span class="dot dot-yes"></span> Konva overlay</td>
             </tr>
             <tr>
-              <td>Red-ink markups</td>
-              <td><span class="dot dot-no"></span></td>
-              <td><span class="dot dot-no"></span></td>
-              <td><span class="dot dot-no"></span></td>
-              <td class="col-us"><span class="dot dot-yes"></span></td>
+              <td>Subject Coverage</td>
+              <td><span class="detail">Broad (essays + STEM/code)</span></td>
+              <td><span class="detail">STEM + essays</span></td>
+              <td><span class="detail">Primarily English</span></td>
+              <td><span class="detail">Writing/essays</span></td>
+              <td><span class="detail">Primarily essays</span></td>
+              <td class="col-us"><span class="detail">STEM focus, expanding</span></td>
             </tr>
             <tr>
-              <td>Bulk PDF export</td>
-              <td><span class="dot dot-yes"></span></td>
-              <td><span class="dot dot-no"></span></td>
-              <td><span class="dot dot-partial"></span></td>
-              <td class="col-us"><span class="dot dot-partial"></span> <span class="detail">In progress</span></td>
-            </tr>
-            <tr>
-              <td>Answer key upload</td>
-              <td><span class="dot dot-yes"></span></td>
-              <td><span class="dot dot-yes"></span></td>
-              <td><span class="dot dot-yes"></span></td>
-              <td class="col-us"><span class="dot dot-yes"></span></td>
-            </tr>
-            <tr>
-              <td>LMS integrations</td>
+              <td>LMS Integration</td>
               <td><span class="dot dot-yes"></span> <span class="detail">Deep</span></td>
               <td><span class="dot dot-partial"></span></td>
+              <td><span class="dot dot-partial"></span></td>
+              <td><span class="dot dot-yes"></span> <span class="detail">Google Classroom</span></td>
               <td><span class="dot dot-partial"></span></td>
               <td class="col-us"><span class="dot dot-no"></span> <span class="detail">Planned</span></td>
             </tr>
             <tr>
-              <td>Pricing</td>
-              <td><span class="detail">Enterprise $$</span></td>
-              <td><span class="detail">Per-seat $</span></td>
-              <td><span class="detail">Per-seat $</span></td>
+              <td>Privacy</td>
+              <td><span class="detail">Enterprise-grade (Turnitin)</span></td>
+              <td><span class="detail">Standard</span></td>
+              <td><span class="detail">Australian servers, SOC2, no training on data</span></td>
+              <td><span class="detail">Good</span></td>
+              <td><span class="detail">Good</span></td>
               <td class="col-us"><span class="detail">TBD</span></td>
+            </tr>
+            <tr>
+              <td>Pricing</td>
+              <td><span class="detail">Enterprise $$$</span></td>
+              <td><span class="detail">Per-seat $</span></td>
+              <td><span class="detail">School/institutional</span></td>
+              <td><span class="detail">~$19/mo (free tier)</span></td>
+              <td><span class="detail">~$7-10/mo (free tier)</span></td>
+              <td class="col-us"><span class="detail">Credit-based</span></td>
+            </tr>
+            <tr>
+              <td>Stage</td>
+              <td><span class="detail">Mature (Turnitin-owned)</span></td>
+              <td><span class="detail">Startup</span></td>
+              <td><span class="detail">Early-stage YC (~3 yrs)</span></td>
+              <td><span class="detail">Established</span></td>
+              <td><span class="detail">Popular</span></td>
+              <td class="col-us"><span class="detail">Early-stage</span></td>
             </tr>
           </tbody>
         </table>
@@ -374,15 +501,15 @@
         </div>
         <div class="share-item">
           <div class="share-name">Edexia</div>
-          <div class="share-sub">Full suite &middot; Series A &middot; Assessment</div>
-          <div class="share-bar-track"><div class="share-bar-fill fill-3" style="width:8%"></div></div>
-          <div class="share-pct">8%</div>
+          <div class="share-sub">YC startup &middot; VCE/IB English &middot; Australia niche</div>
+          <div class="share-bar-track"><div class="share-bar-fill fill-3" style="width:5%"></div></div>
+          <div class="share-pct">5%</div>
         </div>
         <div class="share-item">
           <div class="share-name">Others</div>
-          <div class="share-sub">Manual tools &middot; In-house &middot; Fragmented</div>
-          <div class="share-bar-track"><div class="share-bar-fill fill-4" style="width:25%"></div></div>
-          <div class="share-pct">25%</div>
+          <div class="share-sub">CoGrader, EssayGrader, GPTZero, Brisk, Mark My Words, Rubric IQ, manual tools</div>
+          <div class="share-bar-track"><div class="share-bar-fill fill-4" style="width:28%"></div></div>
+          <div class="share-pct">28%</div>
         </div>
       </div>
     </div>
@@ -391,24 +518,24 @@
     <div class="section">
       <div class="section-label">Our Positioning</div>
       <div class="position-card">
-        <h3>Teacher-in-the-loop AI marking</h3>
-        <p>No competitor offers editable red-ink annotation overlays on scanned papers. We combine OCR + LLM marking with a visual editing layer teachers actually want to use.</p>
+        <h3>Teacher-in-the-loop AI marking for STEM</h3>
+        <p>No competitor offers editable red-ink annotation overlays on scanned papers. We combine OCR + LLM marking with a visual editing layer for STEM subjects &mdash; the gap Edexia and essay tools don't fill.</p>
         <div class="opp-grid">
           <div class="opp-item">
-            <strong>Annotation editing</strong>
-            <span>None of the three let teachers visually edit AI marks on the paper itself</span>
+            <strong>Annotation editing &mdash; nobody has this</strong>
+            <span>None of the competitors let teachers visually edit AI marks on the paper itself. Our Konva overlay is unique.</span>
           </div>
           <div class="opp-item">
-            <strong>OCR + LLM pipeline</strong>
-            <span>Only Pensieve combines both, but without teacher override or visual feedback</span>
+            <strong>STEM focus vs essay-only tools</strong>
+            <span>Edexia, CoGrader, EssayGrader are all essay/writing tools. We target physics, math, CS &mdash; subjects with definitive answers.</span>
           </div>
           <div class="opp-item">
-            <strong>K-12 pricing gap</strong>
-            <span>Gradescope's enterprise model leaves smaller institutions underserved</span>
+            <strong>Handwriting + AI pipeline</strong>
+            <span>Only Gradescope and Pensieve handle handwriting. We combine Cloud Vision OCR with Gemini 2.5 LLM &mdash; plus teacher override.</span>
           </div>
           <div class="opp-item">
-            <strong>Regional markets</strong>
-            <span>All three are US/UK-focused with opportunity in underserved regions</span>
+            <strong>Singapore &amp; APAC gap</strong>
+            <span>Edexia owns Australian VCE/IB. Gradescope is US/UK enterprise. CoGrader/EssayGrader are US. Singapore &amp; APAC is wide open.</span>
           </div>
         </div>
       </div>
