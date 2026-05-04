@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Conquest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #fafafa;
+      color: #18181b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      padding: 1.25rem 3rem;
+      display: flex; align-items: center; gap: 2.5rem;
+      border-bottom: 1px solid #f0f0f0;
+      background: #fff; position: sticky; top: 0; z-index: 50;
+    }
+    nav .brand { font-weight: 600; font-size: 0.95rem; color: #18181b; margin-right: auto; letter-spacing: -0.3px; }
+    nav a { color: #a1a1aa; text-decoration: none; font-size: 0.82rem; font-weight: 500; padding: 0.4rem 0; border-bottom: 1.5px solid transparent; transition: all 0.2s; }
+    nav a.active { color: #18181b; border-bottom-color: #18181b; }
+    nav a:hover { color: #18181b; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 4rem; }
+
+    .page-header { margin-bottom: 3.5rem; }
+    .page-header h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
+    .page-header p { color: #71717a; font-size: 0.9rem; font-weight: 400; }
+
+    .section { margin-bottom: 3rem; }
+    .section-label {
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1.2px; color: #a1a1aa; margin-bottom: 1.25rem;
+    }
+
+    /* Pipeline stats */
+    .pipeline-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #e4e4e7; border-radius: 16px; overflow: hidden; }
+    .pipeline-item { background: #fff; padding: 2rem; }
+    .pipeline-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #a1a1aa; margin-bottom: 0.5rem; }
+    .pipeline-value { font-size: 2rem; font-weight: 700; letter-spacing: -1px; }
+    .pipeline-sub { font-size: 0.78rem; color: #71717a; margin-top: 0.35rem; }
+    .v-won { color: #15803d; }
+    .v-trial { color: #a16207; }
+    .v-prospect { color: #1d4ed8; }
+    .v-revenue { color: #18181b; }
+
+    /* University pipeline cards */
+    .uni-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e4e4e7; border-radius: 16px; overflow: hidden; }
+    .uni-card { background: #fff; padding: 2rem; }
+    .uni-name { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 0.15rem; }
+    .uni-tag {
+      display: inline-block; font-size: 0.6rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.8px; padding: 0.2rem 0.5rem; border-radius: 4px; margin-bottom: 1rem;
+    }
+    .tag-won { background: #f0fdf4; color: #15803d; }
+    .tag-trial { background: #fefce8; color: #a16207; }
+    .tag-prospect { background: #eff6ff; color: #1d4ed8; }
+    .tag-na { background: #f4f4f5; color: #a1a1aa; }
+
+    .uni-meta { display: flex; gap: 1.5rem; margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid #f4f4f5; }
+    .meta-value { font-size: 0.85rem; font-weight: 600; color: #18181b; }
+    .meta-label { font-size: 0.65rem; color: #a1a1aa; margin-top: 0.1rem; }
+
+    .uni-details { list-style: none; }
+    .uni-details li { font-size: 0.82rem; color: #3f3f46; padding: 0.35rem 0; display: flex; align-items: center; gap: 0.5rem; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .dot-yes { background: #22c55e; }
+    .dot-partial { background: #eab308; }
+    .dot-no { background: #d4d4d8; }
+
+    /* Faculty tables */
+    .table-wrap { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #f0f0f0; }
+    .table-header { padding: 1.5rem 1.5rem 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f4f4f5; }
+    .table-header h3 { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.3px; }
+    .table-count { font-size: 0.75rem; color: #a1a1aa; font-weight: 400; }
+    .search-box {
+      background: #fafafa; border: 1px solid #e4e4e7; color: #18181b;
+      padding: 0.45rem 0.75rem; border-radius: 8px; font-size: 0.8rem; width: 220px;
+      font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s;
+    }
+    .search-box:focus { border-color: #a1a1aa; }
+    .search-box::placeholder { color: #d4d4d8; }
+
+    .scroll-table { max-height: 520px; overflow-y: auto; }
+    .scroll-table::-webkit-scrollbar { width: 4px; }
+    .scroll-table::-webkit-scrollbar-track { background: #fafafa; }
+    .scroll-table::-webkit-scrollbar-thumb { background: #e4e4e7; border-radius: 2px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      text-align: left; font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.8px; color: #a1a1aa; padding: 0.75rem 1.5rem;
+      border-bottom: 1px solid #f4f4f5; position: sticky; top: 0; background: #fff; z-index: 1;
+    }
+    td { font-size: 0.82rem; padding: 0.6rem 1.5rem; border-bottom: 1px solid #fafafa; color: #3f3f46; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafafa; }
+    a { color: #18181b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    td a { color: #6366f1; }
+
+    /* Research tags */
+    .tag { display: inline-block; padding: 0.12rem 0.4rem; border-radius: 4px; font-size: 0.65rem; font-weight: 500; margin: 1px; letter-spacing: 0.2px; }
+    .tag-quantum { background: #f5f3ff; color: #6d28d9; }
+    .tag-nano { background: #fdf2f8; color: #be185d; }
+    .tag-optics { background: #fefce8; color: #a16207; }
+    .tag-bio { background: #f0fdf4; color: #15803d; }
+    .tag-energy { background: #fef2f2; color: #b91c1c; }
+    .tag-physics { background: #eff6ff; color: #1d4ed8; }
+    .tag-other { background: #f4f4f5; color: #71717a; }
+
+    /* Action items */
+    .action-card {
+      background: #18181b; border-radius: 16px; padding: 2.5rem; color: #fafafa;
+    }
+    .action-card h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 0.5rem; }
+    .action-card > p { font-size: 0.85rem; color: #a1a1aa; line-height: 1.65; margin-bottom: 1.5rem; }
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .action-item {
+      background: rgba(255,255,255,0.06); border-radius: 10px; padding: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .action-item strong { font-size: 0.8rem; display: block; margin-bottom: 0.25rem; color: #e4e4e7; font-weight: 500; }
+    .action-item span { font-size: 0.75rem; color: #71717a; line-height: 1.5; }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      nav { padding: 0.9rem 1.25rem; gap: 1.25rem; }
+      nav .brand { font-size: 0.85rem; }
+      nav a { font-size: 0.75rem; }
+      .container { padding: 2rem 1.25rem 3rem; }
+      .page-header { margin-bottom: 2.5rem; }
+      .page-header h1 { font-size: 1.4rem; }
+      .pipeline-grid { grid-template-columns: repeat(2, 1fr); }
+      .uni-grid { grid-template-columns: 1fr; }
+      .table-header { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+      .search-box { width: 100%; }
+      .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table { min-width: 560px; }
+      th, td { padding: 0.6rem 1rem; }
+      .action-card { padding: 1.75rem; }
+      .action-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 400px) {
+      nav { padding: 0.75rem 1rem; gap: 0.75rem; }
+      .container { padding: 1.5rem 1rem 2.5rem; }
+      .page-header h1 { font-size: 1.25rem; }
+      .pipeline-grid { grid-template-columns: 1fr; }
+      .pipeline-value { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">Marking Assistant</span>
+    <a href="index.html">Competitor Analysis</a>
+    <a href="market.html">Market</a>
+    <a href="conquest.html" class="active">Conquest</a>
+    <a href="outreach.html">Outreach</a>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Market Conquest</h1>
+      <p>Physics, CS, Math, Business &mdash; Singapore universities faculty database</p>
+    </div>
+
+    <!-- Pipeline Stats -->
+    <div class="section">
+      <div class="section-label">Pipeline Overview</div>
+      <div class="pipeline-grid">
+        <div class="pipeline-item">
+          <div class="pipeline-label">Won</div>
+          <div class="pipeline-value v-won">1</div>
+          <div class="pipeline-sub">NTU &mdash; paid customer</div>
+        </div>
+        <div class="pipeline-item">
+          <div class="pipeline-label">Trialling</div>
+          <div class="pipeline-value v-trial">1</div>
+          <div class="pipeline-sub">SUTD &mdash; active trial</div>
+        </div>
+        <div class="pipeline-item">
+          <div class="pipeline-label">Prospects</div>
+          <div class="pipeline-value v-prospect">4</div>
+          <div class="pipeline-sub">NUS, SIT, SIM, Private</div>
+        </div>
+        <div class="pipeline-item">
+          <div class="pipeline-label">Revenue</div>
+          <div class="pipeline-value v-revenue">$2,000</div>
+          <div class="pipeline-sub">SGD &mdash; NTU credit purchase</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- University Cards -->
+    <div class="section">
+      <div class="section-label">University Pipeline</div>
+      <div class="uni-grid">
+        <div class="uni-card">
+          <div class="uni-name">NTU</div>
+          <span class="uni-tag tag-won">Won &mdash; $2,000</span>
+          <div class="uni-meta">
+            <div><div class="meta-value">70</div><div class="meta-label">Faculty</div></div>
+            <div><div class="meta-value">Physics</div><div class="meta-label">Department</div></div>
+            <div><div class="meta-value">SPMS</div><div class="meta-label">School</div></div>
+          </div>
+          <ul class="uni-details">
+            <li><span class="dot dot-yes"></span>Head: Prof LEW Wen Siang</li>
+            <li><span class="dot dot-yes"></span>43 full-time faculty</li>
+            <li><span class="dot dot-yes"></span>11 cross-appointed</li>
+            <li><span class="dot dot-yes"></span>6 adjunct + 10 visiting</li>
+            <li><span class="dot dot-yes"></span>Full email database captured</li>
+          </ul>
+        </div>
+
+        <div class="uni-card">
+          <div class="uni-name">SUTD</div>
+          <span class="uni-tag tag-trial">Trialling</span>
+          <div class="uni-meta">
+            <div><div class="meta-value">46</div><div class="meta-label">SMT Faculty</div></div>
+            <div><div class="meta-value">SMT</div><div class="meta-label">Cluster</div></div>
+            <div><div class="meta-value">12</div><div class="meta-label">Confirmed</div></div>
+          </div>
+          <ul class="uni-details">
+            <li><span class="dot dot-yes"></span>Head: Prof Dario Poletti</li>
+            <li><span class="dot dot-yes"></span>12 of 46 faculty captured</li>
+            <li><span class="dot dot-partial"></span>34 remaining (JS pagination)</li>
+            <li><span class="dot dot-yes"></span>Active trial in progress</li>
+          </ul>
+        </div>
+
+        <div class="uni-card">
+          <div class="uni-name">NUS</div>
+          <span class="uni-tag tag-prospect">Prospect</span>
+          <div class="uni-meta">
+            <div><div class="meta-value">~80+</div><div class="meta-label">Faculty (est.)</div></div>
+            <div><div class="meta-value">Physics</div><div class="meta-label">Department</div></div>
+            <div><div class="meta-value">FoS</div><div class="meta-label">Faculty</div></div>
+          </div>
+          <ul class="uni-details">
+            <li><span class="dot dot-no"></span>Website blocked by WAF</li>
+            <li><span class="dot dot-partial"></span>Largest physics dept in SG</li>
+            <li><span class="dot dot-partial"></span>Manual lookup required</li>
+            <li><span class="dot dot-no"></span>#1 priority prospect</li>
+          </ul>
+        </div>
+
+        <div class="uni-card">
+          <div class="uni-name">SIT</div>
+          <span class="uni-tag tag-prospect">Prospect</span>
+          <div class="uni-meta">
+            <div><div class="meta-value">TBD</div><div class="meta-label">Faculty</div></div>
+            <div><div class="meta-value">Eng</div><div class="meta-label">Cluster</div></div>
+            <div><div class="meta-value">Applied</div><div class="meta-label">Focus</div></div>
+          </div>
+          <ul class="uni-details">
+            <li><span class="dot dot-partial"></span>Physics within engineering</li>
+            <li><span class="dot dot-partial"></span>Practice-oriented &mdash; good fit</li>
+            <li><span class="dot dot-no"></span>Faculty data needed</li>
+          </ul>
+        </div>
+
+        <div class="uni-card">
+          <div class="uni-name">SIM</div>
+          <span class="uni-tag tag-prospect">Prospect</span>
+          <div class="uni-meta">
+            <div><div class="meta-value">N/A</div><div class="meta-label">In-house</div></div>
+            <div><div class="meta-value">Partners</div><div class="meta-label">Model</div></div>
+            <div><div class="meta-value">UoL, RMIT</div><div class="meta-label">Uni partners</div></div>
+          </div>
+          <ul class="uni-details">
+            <li><span class="dot dot-partial"></span>No in-house physics faculty</li>
+            <li><span class="dot dot-partial"></span>Uses partner uni curricula</li>
+            <li><span class="dot dot-partial"></span>Target: programme directors</li>
+          </ul>
+        </div>
+
+        <div class="uni-card">
+          <div class="uni-name">SMU</div>
+          <span class="uni-tag tag-na">No Physics Dept</span>
+          <div class="uni-meta">
+            <div><div class="meta-value">0</div><div class="meta-label">Physics Faculty</div></div>
+            <div><div class="meta-value">Biz</div><div class="meta-label">Focus</div></div>
+            <div><div class="meta-value">Low</div><div class="meta-label">Priority</div></div>
+          </div>
+          <ul class="uni-details">
+            <li><span class="dot dot-no"></span>Business/social sciences university</li>
+            <li><span class="dot dot-no"></span>No dedicated physics department</li>
+            <li><span class="dot dot-partial"></span>Quant finance potential only</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- NTU Full-Time Faculty -->
+    <div class="section">
+      <div class="section-label">NTU Physics &mdash; Full-Time Faculty</div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Full-Time Faculty <span class="table-count">&mdash; 43 members</span></h3>
+          <input type="text" class="search-box" id="searchNTU" placeholder="Search faculty..." oninput="filterTable('ntuTable', this.value)">
+        </div>
+        <div class="scroll-table">
+          <table id="ntuTable">
+            <thead><tr><th>Name</th><th>Title</th><th>Email</th><th>Research Areas</th></tr></thead>
+            <tbody>
+              <tr><td>BRUNO, Annalisa</td><td>Associate Professor</td><td><a href="mailto:annalisa@ntu.edu.sg">annalisa@ntu.edu.sg</a></td><td><span class="tag tag-energy">Energy</span><span class="tag tag-optics">Optoelectronics</span></td></tr>
+              <tr><td>CHANG Guoqing</td><td>Nanyang Asst Prof (NRF)</td><td><a href="mailto:guoqing.chang@ntu.edu.sg">guoqing.chang@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Materials</span><span class="tag tag-optics">Nonlinear Optics</span></td></tr>
+              <tr><td>CHEONG Siew Ann</td><td>Associate Professor</td><td><a href="mailto:cheongsa@ntu.edu.sg">cheongsa@ntu.edu.sg</a></td><td><span class="tag tag-physics">Condensed Matter</span><span class="tag tag-other">Computational</span></td></tr>
+              <tr><td>CHEW Lock Yue</td><td>Professor</td><td><a href="mailto:lockyue@ntu.edu.sg">lockyue@ntu.edu.sg</a></td><td><span class="tag tag-physics">Nonlinear Physics</span></td></tr>
+              <tr><td>CHIA Ee Min, Elbert</td><td>Associate Professor</td><td><a href="mailto:elbertchia@ntu.edu.sg">elbertchia@ntu.edu.sg</a></td><td><span class="tag tag-physics">Ultrafast Dynamics</span><span class="tag tag-quantum">Strongly Correlated</span></td></tr>
+              <tr><td>CHONG Yidong</td><td>Professor</td><td><a href="mailto:yidong@ntu.edu.sg">yidong@ntu.edu.sg</a></td><td><span class="tag tag-optics">Topological Photonics</span><span class="tag tag-optics">Laser Theory</span></td></tr>
+              <tr><td>DING Shilei</td><td>Assistant Professor</td><td><a href="mailto:shilei.ding@ntu.edu.sg">shilei.ding@ntu.edu.sg</a></td><td><span class="tag tag-nano">Spin/Orbital Torques</span></td></tr>
+              <tr><td>DUMKE, Rainer</td><td>Associate Professor</td><td><a href="mailto:trackdumke@ntu.edu.sg">trackdumke@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Information</span><span class="tag tag-physics">Ultracold Atoms</span></td></tr>
+              <tr><td>FAN Hongjin</td><td>Professor</td><td><a href="mailto:fanhj@ntu.edu.sg">fanhj@ntu.edu.sg</a></td><td><span class="tag tag-nano">Nanowires</span><span class="tag tag-nano">Nanomaterials</span></td></tr>
+              <tr><td>GARBET, Xavier</td><td>Professor (Temasek)</td><td><a href="mailto:xavier.garbet@ntu.edu.sg">xavier.garbet@ntu.edu.sg</a></td><td><span class="tag tag-energy">Plasma Physics</span><span class="tag tag-energy">Magnetic Fusion</span></td></tr>
+              <tr><td>GLUZA, Marek</td><td>Nanyang Asst Prof</td><td><a href="mailto:marek.gluza@ntu.edu.sg">marek.gluza@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Computing</span><span class="tag tag-quantum">Quantum Algorithms</span></td></tr>
+              <tr><td>GU Mile</td><td>Assoc Prof (NRF)</td><td><a href="mailto:mgu@ntu.edu.sg">mgu@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Information</span><span class="tag tag-quantum">Quantum Computation</span></td></tr>
+              <tr><td>HAN Endao</td><td>Assistant Professor</td><td><a href="mailto:endao.han@ntu.edu.sg">endao.han@ntu.edu.sg</a></td><td><span class="tag tag-bio">Biological Physics</span><span class="tag tag-physics">Soft Condensed Matter</span></td></tr>
+              <tr><td>HO Shen Yong</td><td>Principal Lecturer</td><td><a href="mailto:syho@ntu.edu.sg">syho@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Many-Body</span><span class="tag tag-other">Physics Education</span></td></tr>
+              <tr><td>KOH Teck Seng</td><td>Senior Lecturer</td><td><a href="mailto:kohteckseng@ntu.edu.sg">kohteckseng@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Information</span><span class="tag tag-nano">Nanoscale Devices</span></td></tr>
+              <tr><td>LEE Soo Ying</td><td>Emeritus Professor</td><td><a href="mailto:sooying@ntu.edu.sg">sooying@ntu.edu.sg</a></td><td><span class="tag tag-optics">Spectroscopy</span><span class="tag tag-physics">Molecular Dynamics</span></td></tr>
+              <tr><td>LEEK Meng Lee</td><td>Senior Lecturer</td><td><a href="mailto:mlleek@ntu.edu.sg">mlleek@ntu.edu.sg</a></td><td><span class="tag tag-physics">Condensed Matter</span><span class="tag tag-physics">Quantum Gravity</span></td></tr>
+              <tr><td>LEW Wen Siang</td><td>Professor (Head, Physics)</td><td><a href="mailto:wensiang@ntu.edu.sg">wensiang@ntu.edu.sg</a></td><td><span class="tag tag-nano">Spintronics</span><span class="tag tag-nano">Nanomagnetism</span></td></tr>
+              <tr><td>LIEW, Timothy C.H</td><td>Associate Professor</td><td><a href="mailto:tchliew@ntu.edu.sg">tchliew@ntu.edu.sg</a></td><td><span class="tag tag-nano">Semiconductor Nano</span><span class="tag tag-optics">Exciton-Polaritons</span></td></tr>
+              <tr><td>LIM Gerard Joseph</td><td>Lecturer</td><td><a href="mailto:gerard.lim@ntu.edu.sg">gerard.lim@ntu.edu.sg</a></td><td><span class="tag tag-nano">Nanomagnetism</span><span class="tag tag-nano">Spintronics</span></td></tr>
+              <tr><td>LIM Kyungtak</td><td>Assistant Professor</td><td><a href="mailto:kyungtak.lim@ntu.edu.sg">kyungtak.lim@ntu.edu.sg</a></td><td><span class="tag tag-energy">Nuclear Fusion</span><span class="tag tag-energy">Plasma Turbulence</span></td></tr>
+              <tr><td>NG Huei Ying, Nelly</td><td>Nanyang Asst Prof</td><td><a href="mailto:nelly.ng@ntu.edu.sg">nelly.ng@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Thermo</span><span class="tag tag-quantum">Quantum Many-Body</span></td></tr>
+              <tr><td>PANAGOPOULOS, Christos</td><td>Professor</td><td><a href="mailto:christos@ntu.edu.sg">christos@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Magnetism</span><span class="tag tag-physics">Superconductivity</span></td></tr>
+              <tr><td>PHAN Anh Tu&acirc;n</td><td>Lee Soo Ying Prof (NRF)</td><td><a href="mailto:phantuan@ntu.edu.sg">phantuan@ntu.edu.sg</a></td><td><span class="tag tag-bio">Biophysics</span><span class="tag tag-bio">DNA/RNA</span></td></tr>
+              <tr><td>PICA CIAMARRA, Massimo</td><td>Associate Professor</td><td><a href="mailto:massimo@ntu.edu.sg">massimo@ntu.edu.sg</a></td><td><span class="tag tag-physics">Statistical Mechanics</span><span class="tag tag-other">Complex Systems</span></td></tr>
+              <tr><td>PIRAMANAYAGAM, S.N.</td><td>Associate Professor</td><td><a href="mailto:pira@ntu.edu.sg">pira@ntu.edu.sg</a></td><td><span class="tag tag-nano">Spintronics</span><span class="tag tag-nano">Magnonics</span></td></tr>
+              <tr><td>QU Zhisong</td><td>Assistant Professor</td><td><a href="mailto:zhisong.qu@ntu.edu.sg">zhisong.qu@ntu.edu.sg</a></td><td><span class="tag tag-energy">Plasma Physics</span><span class="tag tag-energy">Magnetic Fusion</span></td></tr>
+              <tr><td>SENGUPTA, Pinaki</td><td>Associate Professor</td><td><a href="mailto:pinaki@ntu.edu.sg">pinaki@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Magnetism</span><span class="tag tag-physics">Ultracold Atoms</span></td></tr>
+              <tr><td>SHEN Yijie</td><td>Assistant Professor</td><td><a href="mailto:yijie.shen@ntu.edu.sg">yijie.shen@ntu.edu.sg</a></td><td><span class="tag tag-optics">Structured Light</span><span class="tag tag-optics">Topological Photonics</span></td></tr>
+              <tr><td>SHEN Zexiang</td><td>Professor</td><td><a href="mailto:zexiang@ntu.edu.sg">zexiang@ntu.edu.sg</a></td><td><span class="tag tag-nano">Nano-Raman</span><span class="tag tag-nano">Nanostructures</span></td></tr>
+              <tr><td>SINGH, Ranjan</td><td>Professor</td><td><a href="mailto:ranjans@ntu.edu.sg">ranjans@ntu.edu.sg</a></td><td><span class="tag tag-optics">Ultrafast Photonics</span><span class="tag tag-optics">Metamaterials</span></td></tr>
+              <tr><td>SOCI, Cesare</td><td>Professor</td><td><a href="mailto:csoci@ntu.edu.sg">csoci@ntu.edu.sg</a></td><td><span class="tag tag-nano">III-V Nanowires</span><span class="tag tag-optics">Photospectroscopy</span></td></tr>
+              <tr><td>SONG, Justin</td><td>Associate Professor</td><td><a href="mailto:justinsong@ntu.edu.sg">justinsong@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Materials</span><span class="tag tag-physics">Transport</span></td></tr>
+              <tr><td>SU Rui</td><td>Nanyang Asst Prof</td><td><a href="mailto:rui.su@ntu.edu.sg">rui.su@ntu.edu.sg</a></td><td><span class="tag tag-optics">Microcavity Photonics</span><span class="tag tag-quantum">Quantum Devices</span></td></tr>
+              <tr><td>SUM Tze Chien</td><td>Professor (NRF)</td><td><a href="mailto:tzechien@ntu.edu.sg">tzechien@ntu.edu.sg</a></td><td><span class="tag tag-optics">Femtosecond Spectroscopy</span></td></tr>
+              <tr><td>WANG Xiao, Renshaw</td><td>Associate Professor</td><td><a href="mailto:renshaw@ntu.edu.sg">renshaw@ntu.edu.sg</a></td><td><span class="tag tag-physics">Condensed Matter</span><span class="tag tag-quantum">Strongly Correlated</span></td></tr>
+              <tr><td>WEBER, Bent</td><td>Associate Professor</td><td><a href="mailto:bent.weber@ntu.edu.sg">bent.weber@ntu.edu.sg</a></td><td><span class="tag tag-nano">2D/Topological</span><span class="tag tag-quantum">Quantum Devices</span></td></tr>
+              <tr><td>WILKOWSKI, David</td><td>Associate Professor</td><td><a href="mailto:david.wilkowski@ntu.edu.sg">david.wilkowski@ntu.edu.sg</a></td><td><span class="tag tag-physics">Ultracold Physics</span><span class="tag tag-physics">Wave Localization</span></td></tr>
+              <tr><td>XUE Kai</td><td>Assistant Professor</td><td><a href="mailto:kai.xue@ntu.edu.sg">kai.xue@ntu.edu.sg</a></td><td><span class="tag tag-bio">Biophysics</span><span class="tag tag-physics">Soft Matter</span></td></tr>
+              <tr><td>YANG Bo</td><td>Associate Professor</td><td><a href="mailto:bo.yang@ntu.edu.sg">bo.yang@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Fractional QHE</span><span class="tag tag-quantum">Topological</span></td></tr>
+              <tr><td>YONG Ee Hou</td><td>Senior Lecturer</td><td><a href="mailto:eehyong@ntu.edu.sg">eehyong@ntu.edu.sg</a></td><td><span class="tag tag-physics">Soft Condensed Matter</span><span class="tag tag-bio">Membrane Bio</span></td></tr>
+              <tr><td>ZHANG Baile</td><td>Prof (President's Chair)</td><td><a href="mailto:blzhang@ntu.edu.sg">blzhang@ntu.edu.sg</a></td><td><span class="tag tag-optics">Metamaterials</span><span class="tag tag-optics">Photonic Crystals</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- NTU Cross-Appointed & Adjunct -->
+    <div class="section">
+      <div class="section-label">NTU Physics &mdash; Cross-Appointed &amp; Adjunct</div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Extended Faculty <span class="table-count">&mdash; 17 members</span></h3>
+          <input type="text" class="search-box" id="searchNTU2" placeholder="Search..." oninput="filterTable('ntuTable2', this.value)">
+        </div>
+        <div class="scroll-table">
+          <table id="ntuTable2">
+            <thead><tr><th>Name</th><th>Title</th><th>Email</th><th>Research Areas</th></tr></thead>
+            <tbody>
+              <tr><td>DEMIR, Hilmi Volkan</td><td>Professor (EEE)</td><td><a href="mailto:hvdemir@ntu.edu.sg">hvdemir@ntu.edu.sg</a></td><td><span class="tag tag-nano">Nanophotonics</span><span class="tag tag-nano">Semiconductor Lighting</span></td></tr>
+              <tr><td>GAO Weibo</td><td>Professor (EEE)</td><td><a href="mailto:wbgao@ntu.edu.sg">wbgao@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Photonics</span><span class="tag tag-nano">Nanophotonics</span></td></tr>
+              <tr><td>LOH Zhi Heng</td><td>Assoc Prof (CCEB)</td><td><a href="mailto:zhiheng@ntu.edu.sg">zhiheng@ntu.edu.sg</a></td><td><span class="tag tag-optics">Attosecond Dynamics</span></td></tr>
+              <tr><td>MU Yuguang</td><td>Assoc Prof (SBS)</td><td><a href="mailto:ygmu@ntu.edu.sg">ygmu@ntu.edu.sg</a></td><td><span class="tag tag-bio">Molecular Simulation</span><span class="tag tag-bio">Protein Folding</span></td></tr>
+              <tr><td>TAN Howe Siang</td><td>Assoc Prof (CCEB)</td><td><a href="mailto:howesiang@ntu.edu.sg">howesiang@ntu.edu.sg</a></td><td><span class="tag tag-optics">Ultrafast Spectroscopy</span></td></tr>
+              <tr><td>THOMPSON Jayne</td><td>Associate Professor</td><td><a href="mailto:jayne.thompson@ntu.edu.sg">jayne.thompson@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Information Science</span></td></tr>
+              <tr><td>T&Ouml;R&Ouml;K, Peter</td><td>Professor (Med/SCELSE)</td><td><a href="mailto:peter.torok@ntu.edu.sg">peter.torok@ntu.edu.sg</a></td><td><span class="tag tag-optics">Optical Imaging</span></td></tr>
+              <tr><td>TRAN Anh Tuan</td><td>Assoc Prof (MAE)</td><td><a href="mailto:anhtuan@ntu.edu.sg">anhtuan@ntu.edu.sg</a></td><td><span class="tag tag-physics">Multiphase Flows</span></td></tr>
+              <tr><td>WANG Qijie</td><td>Professor (EEE)</td><td><a href="mailto:qjwang@ntu.edu.sg">qjwang@ntu.edu.sg</a></td><td><span class="tag tag-optics">Terahertz</span><span class="tag tag-nano">Nanophotonics</span></td></tr>
+              <tr><td>YEOW Kok Lee, Edwin</td><td>Assoc Prof (CCEB)</td><td><a href="mailto:edwinyeow@ntu.edu.sg">edwinyeow@ntu.edu.sg</a></td><td><span class="tag tag-physics">Single-Molecule</span></td></tr>
+              <tr><td>ZHANG, Zhengyang</td><td>Lecturer (CCEB)</td><td><a href="mailto:zhengyang.zhang@ntu.edu.sg">zhengyang.zhang@ntu.edu.sg</a></td><td><span class="tag tag-optics">Super-Resolution</span></td></tr>
+              <tr><td>GOH Kuan Eng, Johnson</td><td>Adjunct Professor</td><td><a href="mailto:johnson.goh@ntu.edu.sg">johnson.goh@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Materials</span><span class="tag tag-other">ML Materials</span></td></tr>
+              <tr><td>LEE Cheow Lei, James</td><td>Adjunct Assoc Prof</td><td><a href="mailto:james.lee@ntu.edu.sg">james.lee@ntu.edu.sg</a></td><td><span class="tag tag-other">Radiotherapy Physics</span></td></tr>
+              <tr><td>PHUA Kok Khoo</td><td>Adjunct Professor</td><td><a href="mailto:kkphua@ntu.edu.sg">kkphua@ntu.edu.sg</a></td><td><span class="tag tag-physics">Theoretical Physics</span><span class="tag tag-other">Science Education</span></td></tr>
+              <tr><td>TAN Hong Qi</td><td>Adjunct Asst Prof</td><td><a href="mailto:hongqi.tan@ntu.edu.sg">hongqi.tan@ntu.edu.sg</a></td><td><span class="tag tag-other">Proton Therapy</span><span class="tag tag-other">Medical AI</span></td></tr>
+              <tr><td>U.S, Dinish</td><td>Adjunct Assoc Prof</td><td><a href="mailto:dinish@ntu.edu.sg">dinish@ntu.edu.sg</a></td><td><span class="tag tag-optics">Biophotonics</span><span class="tag tag-nano">Nanophotonics</span></td></tr>
+              <tr><td>HALL-CHEN, Valerian</td><td>Adjunct Asst Prof</td><td><a href="mailto:valerian@ntu.edu.sg">valerian@ntu.edu.sg</a></td><td><span class="tag tag-energy">Fusion Energy</span><span class="tag tag-other">AI</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- NTU Visiting -->
+    <div class="section">
+      <div class="section-label">NTU Physics &mdash; Visiting Faculty (Referral Network)</div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Visiting Faculty <span class="table-count">&mdash; 10 members</span></h3>
+        </div>
+        <div class="scroll-table">
+          <table>
+            <thead><tr><th>Name</th><th>Title</th><th>Email</th><th>Research Areas</th></tr></thead>
+            <tbody>
+              <tr><td>DANG Thanh Dung</td><td>Visiting Assoc Prof</td><td><a href="mailto:tdang@ntu.edu.sg">tdang@ntu.edu.sg</a></td><td><span class="tag tag-bio">Protein Engineering</span></td></tr>
+              <tr><td>GUET, Claude</td><td>Visiting Professor</td><td><a href="mailto:guet@ntu.edu.sg">guet@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Systems</span><span class="tag tag-other">Physics-ML</span></td></tr>
+              <tr><td>KONO, Junichiro</td><td>Visiting Professor</td><td><a href="mailto:kono@ntu.edu.sg">kono@ntu.edu.sg</a></td><td><span class="tag tag-optics">Carbon Optics</span></td></tr>
+              <tr><td>LAN Shau-Yu</td><td>Visiting Assoc Prof</td><td><a href="mailto:shauyu.lan@ntu.edu.sg">shauyu.lan@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Sensing</span></td></tr>
+              <tr><td>SANVITTO, Daniele</td><td>Visiting Professor</td><td><a href="mailto:daniele@ntu.edu.sg">daniele@ntu.edu.sg</a></td><td><span class="tag tag-optics">Polaritons</span></td></tr>
+              <tr><td>SUN Handong</td><td>Visiting Professor</td><td><a href="mailto:hdsun@ntu.edu.sg">hdsun@ntu.edu.sg</a></td><td><span class="tag tag-nano">Nanophotonics</span></td></tr>
+              <tr><td>XIONG Qihua</td><td>Visiting Professor</td><td><a href="mailto:qihua@ntu.edu.sg">qihua@ntu.edu.sg</a></td><td><span class="tag tag-nano">Nanomaterials</span><span class="tag tag-optics">Raman</span></td></tr>
+              <tr><td>YU Ting</td><td>Visiting Professor</td><td><a href="mailto:yuting@ntu.edu.sg">yuting@ntu.edu.sg</a></td><td><span class="tag tag-nano">Low-D Materials</span></td></tr>
+              <tr><td>ZHELUDEV, Nikolay</td><td>Visiting Professor</td><td><a href="mailto:nzheludev@ntu.edu.sg">nzheludev@ntu.edu.sg</a></td><td><span class="tag tag-optics">Metamaterials</span><span class="tag tag-nano">Nanophotonics</span></td></tr>
+              <tr><td>ZUNIGA PEREZ, Jesus</td><td>Visiting Professor</td><td><a href="mailto:zuniga@ntu.edu.sg">zuniga@ntu.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Materials</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUTD Faculty -->
+    <div class="section">
+      <div class="section-label">SUTD &mdash; SMT Cluster Faculty</div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Science, Mathematics &amp; Technology <span class="table-count">&mdash; 12 of 46 confirmed</span></h3>
+          <input type="text" class="search-box" id="searchSUTD" placeholder="Search SUTD..." oninput="filterTable('sutdTable', this.value)">
+        </div>
+        <div class="scroll-table">
+          <table id="sutdTable">
+            <thead><tr><th>Name</th><th>Title</th><th>Email</th><th>Research Areas</th></tr></thead>
+            <tbody>
+              <tr><td>POLETTI Dario</td><td>Head of SMT; Chair Prof</td><td><a href="mailto:dario_poletti@sutd.edu.sg">dario_poletti@sutd.edu.sg</a></td><td><span class="tag tag-quantum">Many-Body Quantum</span></td></tr>
+              <tr><td>KWAN Wei Lek</td><td>Senior Lecturer; Assoc Head</td><td><a href="mailto:kwanwl@sutd.edu.sg">kwanwl@sutd.edu.sg</a></td><td><span class="tag tag-other">AI in Education</span></td></tr>
+              <tr><td>WU Lin</td><td>Assoc Prof; Assoc Head (Res)</td><td><a href="mailto:lin_wu@sutd.edu.sg">lin_wu@sutd.edu.sg</a></td><td><span class="tag tag-nano">Nanophotonics</span><span class="tag tag-nano">Nanoplasmonics</span></td></tr>
+              <tr><td>AGHAMALYAN Davit</td><td>Adjunct Asst Prof</td><td><a href="mailto:davit_aghamalyan@sutd.edu.sg">davit_aghamalyan@sutd.edu.sg</a></td><td><span class="tag tag-quantum">Quantum Physics</span><span class="tag tag-optics">Optics</span></td></tr>
+              <tr><td>ANARIBA Franklin</td><td>Senior Lecturer</td><td><a href="mailto:franklin_anariba@sutd.edu.sg">franklin_anariba@sutd.edu.sg</a></td><td><span class="tag tag-nano">Materials</span><span class="tag tag-other">Design Thinking</span></td></tr>
+              <tr><td>ANG Yee Sin</td><td>Asst Prof; Early Career Chair</td><td><a href="mailto:yeesin_ang@sutd.edu.sg">yeesin_ang@sutd.edu.sg</a></td><td><span class="tag tag-nano">Nanoscale Device Physics</span></td></tr>
+              <tr><td>ANG Lay Kee, Ricky</td><td>Assoc Provost; Chair Prof</td><td><a href="mailto:ricky_ang@sutd.edu.sg">ricky_ang@sutd.edu.sg</a></td><td><span class="tag tag-other">Devices &amp; Modeling</span></td></tr>
+              <tr><td>BONG Eng Ying</td><td>Lecturer</td><td><a href="mailto:engying_bong@sutd.edu.sg">engying_bong@sutd.edu.sg</a></td><td><span class="tag tag-other">Chemistry</span></td></tr>
+              <tr><td>CAI Kui</td><td>Assoc Prof; STEP Director</td><td><a href="mailto:cai_kui@sutd.edu.sg">cai_kui@sutd.edu.sg</a></td><td><span class="tag tag-other">Coding &amp; Signal Processing</span></td></tr>
+              <tr><td>CHATTERJEE Chandrima</td><td>Senior Lecturer</td><td><a href="mailto:chandrima@sutd.edu.sg">chandrima@sutd.edu.sg</a></td><td><span class="tag tag-bio">Biophysical Chemistry</span></td></tr>
+              <tr><td>CHEAH Chin Wei</td><td>Senior Lecturer</td><td><a href="mailto:cheahchinwei@sutd.edu.sg">cheahchinwei@sutd.edu.sg</a></td><td><span class="tag tag-physics">Physics</span><span class="tag tag-other">Pedagogy</span></td></tr>
+              <tr><td>CHEN Jer-Ming</td><td>Sr Lecturer; Duke-NUS Dir</td><td><a href="mailto:jerming_chen@sutd.edu.sg">jerming_chen@sutd.edu.sg</a></td><td><span class="tag tag-physics">Acoustics</span><span class="tag tag-other">Audio</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SMU SCIS Faculty -->
+    <div class="section">
+      <div class="section-label">SMU &mdash; School of Computing &amp; Information Systems</div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Computer Science &amp; Information Systems <span class="table-count">&mdash; CS, AI, ML, Cybersecurity, IS</span></h3>
+          <input type="text" class="search-box" id="searchSMUCS" placeholder="Search SCIS..." oninput="filterTable('smuCSTable', this.value)">
+        </div>
+        <div class="scroll-table">
+          <table id="smuCSTable">
+            <thead><tr><th>Name</th><th>Title</th><th>Email</th><th>Research Areas</th></tr></thead>
+            <tbody>
+              <tr><td>Archan MISRA</td><td>Vice Provost (Research); Lee Kong Chian Prof</td><td><a href="mailto:archanm@smu.edu.sg">archanm@smu.edu.sg</a></td><td><span class="tag tag-other">Pervasive Computing</span><span class="tag tag-other">IoT Analytics</span></td></tr>
+              <tr><td>SUN Jun</td><td>Professor of Computer Science</td><td><a href="mailto:junsun@smu.edu.sg">junsun@smu.edu.sg</a></td><td><span class="tag tag-other">Software Engineering</span><span class="tag tag-other">AI</span></td></tr>
+              <tr><td>LAU Hoong Chuin</td><td>Professor of Computer Science</td><td><a href="mailto:hclau@smu.edu.sg">hclau@smu.edu.sg</a></td><td><span class="tag tag-other">Operations Research</span><span class="tag tag-other">AI Planning</span></td></tr>
+              <tr><td>Akshat KUMAR</td><td>Associate Professor of CS</td><td><a href="mailto:akshatkumar@smu.edu.sg">akshatkumar@smu.edu.sg</a></td><td><span class="tag tag-other">AI</span><span class="tag tag-other">Machine Learning</span></td></tr>
+              <tr><td>LI Yuchen</td><td>Associate Professor of CS</td><td><a href="mailto:yuchenli@smu.edu.sg">yuchenli@smu.edu.sg</a></td><td><span class="tag tag-other">Computer Science</span></td></tr>
+              <tr><td>Aldy GUNAWAN</td><td>Associate Professor of CS</td><td><a href="mailto:aldygunawan@smu.edu.sg">aldygunawan@smu.edu.sg</a></td><td><span class="tag tag-other">Operations Research</span><span class="tag tag-other">Optimization</span></td></tr>
+              <tr><td>YANG Guomin</td><td>Associate Professor of CS</td><td><a href="mailto:gmyang@smu.edu.sg">gmyang@smu.edu.sg</a></td><td><span class="tag tag-other">Cybersecurity</span></td></tr>
+              <tr><td>Alan MEGARGEL</td><td>Associate Professor of IS</td><td><a href="mailto:alanmegargel@smu.edu.sg">alanmegargel@smu.edu.sg</a></td><td><span class="tag tag-other">Digital Banking</span><span class="tag tag-other">FinTech</span></td></tr>
+              <tr><td>WANG Hai</td><td>Associate Professor of IS</td><td><a href="mailto:haiwang@smu.edu.sg">haiwang@smu.edu.sg</a></td><td><span class="tag tag-other">Information Systems</span></td></tr>
+              <tr><td>Dan MA</td><td>Associate Professor of IS</td><td><a href="mailto:madan@smu.edu.sg">madan@smu.edu.sg</a></td><td><span class="tag tag-other">Information Systems</span></td></tr>
+              <tr><td>HU Nan</td><td>Associate Professor of IS</td><td><a href="mailto:nanhu@smu.edu.sg">nanhu@smu.edu.sg</a></td><td><span class="tag tag-other">Information Systems</span></td></tr>
+              <tr><td>KAM Tin Seong</td><td>Associate Professor of IS (Practice)</td><td><a href="mailto:tskam@smu.edu.sg">tskam@smu.edu.sg</a></td><td><span class="tag tag-other">Geospatial Analytics</span></td></tr>
+              <tr><td>Guansong PANG</td><td>Assistant Professor of CS</td><td><a href="mailto:gspang@smu.edu.sg">gspang@smu.edu.sg</a></td><td><span class="tag tag-other">Anomaly Detection</span><span class="tag tag-other">ML</span></td></tr>
+              <tr><td>DUAN Yue</td><td>Assistant Professor of CS</td><td><a href="mailto:yueduan@smu.edu.sg">yueduan@smu.edu.sg</a></td><td><span class="tag tag-other">Computer Science</span></td></tr>
+              <tr><td>MA Dong</td><td>Assistant Professor of CS</td><td><a href="mailto:dongma@smu.edu.sg">dongma@smu.edu.sg</a></td><td><span class="tag tag-other">Computer Science</span></td></tr>
+              <tr><td>Antoine LEDENT</td><td>Assistant Professor of CS</td><td><a href="mailto:aledent@smu.edu.sg">aledent@smu.edu.sg</a></td><td><span class="tag tag-other">Machine Learning</span><span class="tag tag-other">Statistical Learning</span></td></tr>
+              <tr><td>Don TA</td><td>Associate Professor of CS (Education)</td><td><a href="mailto:donta@smu.edu.sg">donta@smu.edu.sg</a></td><td><span class="tag tag-other">CS Education</span></td></tr>
+              <tr><td>LEE Yeow Leong</td><td>Principal Lecturer of CS</td><td><a href="mailto:yllee@smu.edu.sg">yllee@smu.edu.sg</a></td><td><span class="tag tag-other">Computer Science</span></td></tr>
+              <tr><td>Pius LEE</td><td>Lecturer of CS</td><td><a href="mailto:plee@smu.edu.sg">plee@smu.edu.sg</a></td><td><span class="tag tag-other">Cyber-Physical Systems</span></td></tr>
+              <tr><td>Andrew KOH</td><td>Senior Lecturer of CS</td><td><a href="mailto:andrewkoh@smu.edu.sg">andrewkoh@smu.edu.sg</a></td><td><span class="tag tag-other">AI</span><span class="tag tag-other">Digital Transformation</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SMU Economics -->
+    <div class="section">
+      <div class="section-label">SMU &mdash; School of Economics</div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Economics Faculty <span class="table-count">&mdash; Econometrics, Statistics, Quant methods</span></h3>
+          <input type="text" class="search-box" id="searchSMUEcon" placeholder="Search Economics..." oninput="filterTable('smuEconTable', this.value)">
+        </div>
+        <div class="scroll-table">
+          <table id="smuEconTable">
+            <thead><tr><th>Name</th><th>Title</th><th>Email</th><th>Research Areas</th></tr></thead>
+            <tbody>
+              <tr><td>Andrew PATTON</td><td>Distinguished Professor of Economics</td><td><a href="mailto:andrewpatton@smu.edu.sg">andrewpatton@smu.edu.sg</a></td><td><span class="tag tag-other">Financial Econometrics</span></td></tr>
+              <tr><td>Anthony S. TAY</td><td>Associate Professor of Economics</td><td><a href="mailto:anthonytay@smu.edu.sg">anthonytay@smu.edu.sg</a></td><td><span class="tag tag-other">Econometrics</span><span class="tag tag-other">Forecasting</span></td></tr>
+              <tr><td>TSE Yiu Kuen</td><td>Professor Emeritus of Economics</td><td><a href="mailto:yktse@smu.edu.sg">yktse@smu.edu.sg</a></td><td><span class="tag tag-other">Financial Econometrics</span><span class="tag tag-other">Actuarial Science</span></td></tr>
+              <tr><td>HO Kong Weng</td><td>Associate Professor of Economics (Education)</td><td><a href="mailto:kwho@smu.edu.sg">kwho@smu.edu.sg</a></td><td><span class="tag tag-other">Macroeconomics</span><span class="tag tag-other">Labour Economics</span></td></tr>
+              <tr><td>CHOW Hwee Kwan</td><td>Professor of Economics &amp; Statistics (Practice)</td><td><a href="mailto:hkchow@smu.edu.sg">hkchow@smu.edu.sg</a></td><td><span class="tag tag-other">Statistics</span><span class="tag tag-other">Macroeconometrics</span></td></tr>
+              <tr><td>Aljoscha JANSSEN</td><td>Assistant Professor of Economics</td><td><a href="mailto:ajanssen@smu.edu.sg">ajanssen@smu.edu.sg</a></td><td><span class="tag tag-other">Industrial Organization</span><span class="tag tag-other">Health Economics</span></td></tr>
+              <tr><td>YANG Chenying</td><td>Assistant Professor of Economics</td><td><a href="mailto:cyyang@smu.edu.sg">cyyang@smu.edu.sg</a></td><td><span class="tag tag-other">International Economics</span><span class="tag tag-other">FDI</span></td></tr>
+              <tr><td>HO Sheng Chao</td><td>Assistant Professor of Economics</td><td><a href="mailto:scho@smu.edu.sg">scho@smu.edu.sg</a></td><td><span class="tag tag-other">Economics</span></td></tr>
+              <tr><td>GOH Jing Rong</td><td>Assistant Professor of Economics (Practice)</td><td><a href="mailto:jrgoh@smu.edu.sg">jrgoh@smu.edu.sg</a></td><td><span class="tag tag-other">Actuarial Science</span><span class="tag tag-other">Data Science</span></td></tr>
+              <tr><td>Alparslan TUNCAY</td><td>Senior Lecturer of Economics</td><td><a href="mailto:alparslant@smu.edu.sg">alparslant@smu.edu.sg</a></td><td><span class="tag tag-other">Macroeconomics</span></td></tr>
+              <tr><td>KWONG Koon Shing</td><td>Professor of Statistics</td><td><a href="mailto:kskwong@smu.edu.sg">kskwong@smu.edu.sg</a></td><td><span class="tag tag-other">Statistics</span><span class="tag tag-other">Actuarial Science</span></td></tr>
+              <tr><td>HU Jianfeng</td><td>Associate Professor of Economics</td><td><a href="mailto:jfhu@smu.edu.sg">jfhu@smu.edu.sg</a></td><td><span class="tag tag-other">Economics</span></td></tr>
+              <tr><td>CHEN Liang</td><td>Assistant Professor of Economics</td><td><a href="mailto:liangchen@smu.edu.sg">liangchen@smu.edu.sg</a></td><td><span class="tag tag-other">Economics</span></td></tr>
+              <tr><td>Qi YU</td><td>Assistant Professor of Economics</td><td><a href="mailto:qiyu@smu.edu.sg">qiyu@smu.edu.sg</a></td><td><span class="tag tag-other">Economics</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SMU Business (Quant) -->
+    <div class="section">
+      <div class="section-label">SMU &mdash; Lee Kong Chian School of Business (Quantitative)</div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Finance, Operations Management, Accounting <span class="table-count">&mdash; courses with definitive answers</span></h3>
+          <input type="text" class="search-box" id="searchSMUBiz" placeholder="Search Business..." oninput="filterTable('smuBizTable', this.value)">
+        </div>
+        <div class="scroll-table">
+          <table id="smuBizTable">
+            <thead><tr><th>Name</th><th>Title</th><th>Email</th><th>Research Areas</th></tr></thead>
+            <tbody>
+              <tr><td>Annie KOH</td><td>Professor Emeritus of Finance</td><td><a href="mailto:anniekoh@smu.edu.sg">anniekoh@smu.edu.sg</a></td><td><span class="tag tag-other">Finance</span><span class="tag tag-other">FinTech</span></td></tr>
+              <tr><td>LIM Kian Guan</td><td>Professor Emeritus of Quant Finance</td><td><a href="mailto:kglim@smu.edu.sg">kglim@smu.edu.sg</a></td><td><span class="tag tag-other">Quantitative Finance</span></td></tr>
+              <tr><td>LIU Peng</td><td>Asst Professor of Quant Finance (Practice)</td><td><a href="mailto:pengliu@smu.edu.sg">pengliu@smu.edu.sg</a></td><td><span class="tag tag-other">Quantitative Finance</span></td></tr>
+              <tr><td>Amit KUMAR</td><td>Assistant Professor of Finance</td><td><a href="mailto:amitkumar@smu.edu.sg">amitkumar@smu.edu.sg</a></td><td><span class="tag tag-other">Corporate Finance</span><span class="tag tag-other">Banking</span></td></tr>
+              <tr><td>ANG Ser Keng</td><td>Principal Lecturer of Finance</td><td><a href="mailto:skang@smu.edu.sg">skang@smu.edu.sg</a></td><td><span class="tag tag-other">Investment Banking</span><span class="tag tag-other">Capital Markets</span></td></tr>
+              <tr><td>Yueshen, Bart ZHOU</td><td>Professor of Finance</td><td><a href="mailto:bartzhou@smu.edu.sg">bartzhou@smu.edu.sg</a></td><td><span class="tag tag-other">Finance</span></td></tr>
+              <tr><td>FANG Xin</td><td>Associate Professor of Operations Mgmt</td><td><a href="mailto:xinfang@smu.edu.sg">xinfang@smu.edu.sg</a></td><td><span class="tag tag-other">Operations Management</span></td></tr>
+              <tr><td>WEE Kwan Eng</td><td>Senior Lecturer of Operations Mgmt</td><td><a href="mailto:kewee@smu.edu.sg">kewee@smu.edu.sg</a></td><td><span class="tag tag-other">Operations Management</span></td></tr>
+              <tr><td>GOH Shao Hung</td><td>Senior Lecturer of Operations Mgmt</td><td><a href="mailto:shgoh@smu.edu.sg">shgoh@smu.edu.sg</a></td><td><span class="tag tag-other">Operations Management</span></td></tr>
+              <tr><td>An-Ping LIN</td><td>Associate Professor of Accounting</td><td><a href="mailto:aplin@smu.edu.sg">aplin@smu.edu.sg</a></td><td><span class="tag tag-other">Accounting</span><span class="tag tag-other">Finance</span></td></tr>
+              <tr><td>Andrew LEE</td><td>Associate Professor of Accounting (Practice)</td><td><a href="mailto:andrewlee@smu.edu.sg">andrewlee@smu.edu.sg</a></td><td><span class="tag tag-other">Data Science</span><span class="tag tag-other">Financial Reporting</span></td></tr>
+              <tr><td>CHEN Xia</td><td>Lee Kong Chian Prof of Accounting</td><td><a href="mailto:xchen@smu.edu.sg">xchen@smu.edu.sg</a></td><td><span class="tag tag-other">Accounting</span></td></tr>
+              <tr><td>CHENG Qiang</td><td>Professor of Accounting</td><td><a href="mailto:qcheng@smu.edu.sg">qcheng@smu.edu.sg</a></td><td><span class="tag tag-other">Accounting</span></td></tr>
+              <tr><td>WANG Rencheng</td><td>Associate Professor of Accounting</td><td><a href="mailto:rcwang@smu.edu.sg">rcwang@smu.edu.sg</a></td><td><span class="tag tag-other">Accounting</span></td></tr>
+              <tr><td>David SAMUEL</td><td>Assistant Professor of Accounting</td><td><a href="mailto:dsamuel@smu.edu.sg">dsamuel@smu.edu.sg</a></td><td><span class="tag tag-other">Accounting</span></td></tr>
+              <tr><td>Samuel TAN</td><td>Assistant Professor of Accounting</td><td><a href="mailto:samueltan@smu.edu.sg">samueltan@smu.edu.sg</a></td><td><span class="tag tag-other">Accounting</span></td></tr>
+              <tr><td>Yin WANG</td><td>Associate Professor of Accounting</td><td><a href="mailto:yinwang@smu.edu.sg">yinwang@smu.edu.sg</a></td><td><span class="tag tag-other">Accounting</span></td></tr>
+              <tr><td>SEOW Poh Sun</td><td>Professor of Accounting (Education)</td><td><a href="mailto:psseow@smu.edu.sg">psseow@smu.edu.sg</a></td><td><span class="tag tag-other">Accounting Education</span></td></tr>
+              <tr><td>CHEN Chih-Ying</td><td>Associate Professor of Accounting</td><td><a href="mailto:cychen@smu.edu.sg">cychen@smu.edu.sg</a></td><td><span class="tag tag-other">Accounting Research</span></td></tr>
+              <tr><td>Liandong ZHANG</td><td>Dean; Lee Kong Chian Prof of Accounting</td><td><a href="mailto:ldzhang@smu.edu.sg">ldzhang@smu.edu.sg</a></td><td><span class="tag tag-other">Accounting</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIT Faculty -->
+    <div class="section">
+      <div class="section-label">SIT &mdash; Engineering &amp; ICT Faculty</div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Singapore Institute of Technology <span class="table-count">&mdash; partial list, WAF-blocked</span></h3>
+          <input type="text" class="search-box" id="searchSIT" placeholder="Search SIT..." oninput="filterTable('sitTable', this.value)">
+        </div>
+        <div class="scroll-table">
+          <table id="sitTable">
+            <thead><tr><th>Name</th><th>Title</th><th>Email</th><th>Research Areas</th></tr></thead>
+            <tbody>
+              <tr><td>Shang-Wei LIN</td><td>Associate Professor</td><td><a href="mailto:ShangWei.Lin@singaporetech.edu.sg">ShangWei.Lin@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Quantum Computing</span><span class="tag tag-other">Program Verification</span></td></tr>
+              <tr><td>Malcolm LOW</td><td>Associate Professor</td><td><a href="mailto:Malcolm.Low@singaporetech.edu.sg">Malcolm.Low@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Systems Engineering</span></td></tr>
+              <tr><td>Wei ZHANG</td><td>Asst Prof; Programme Leader BSc CS</td><td><a href="mailto:Wei.Zhang@singaporetech.edu.sg">Wei.Zhang@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Computing Science</span></td></tr>
+              <tr><td>Andrew NG</td><td>Associate Professor</td><td><a href="mailto:Andrew.Ng@singaporetech.edu.sg">Andrew.Ng@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Mechanical Engineering</span></td></tr>
+              <tr><td>Alex Qiang CHEN</td><td>Faculty</td><td><a href="mailto:Alex.Chen@singaporetech.edu.sg">Alex.Chen@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Peter LOH</td><td>Assistant Professor</td><td><a href="mailto:Peter.Loh@singaporetech.edu.sg">Peter.Loh@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Pak San LIEW</td><td>Faculty</td><td><a href="mailto:PakSan.Liew@singaporetech.edu.sg">PakSan.Liew@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Kim Seng TAN</td><td>Faculty</td><td><a href="mailto:KimSeng.Tan@singaporetech.edu.sg">KimSeng.Tan@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Chek Tien TAN</td><td>Faculty</td><td><a href="mailto:ChekTien.Tan@singaporetech.edu.sg">ChekTien.Tan@singaporetech.edu.sg</a></td><td><span class="tag tag-other">ICT</span></td></tr>
+              <tr><td>Daniel Zhengkui WANG</td><td>Faculty</td><td><a href="mailto:Zhengkui.Wang@singaporetech.edu.sg">Zhengkui.Wang@singaporetech.edu.sg</a></td><td><span class="tag tag-other">ICT</span></td></tr>
+              <tr><td>Ho Ki FUNG</td><td>Faculty</td><td><a href="mailto:HoKi.Fung@singaporetech.edu.sg">HoKi.Fung@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Scott JONES</td><td>Faculty</td><td><a href="mailto:Scott.Jones@singaporetech.edu.sg">Scott.Jones@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Alfred TAN</td><td>Faculty</td><td><a href="mailto:Alfred.Tan@singaporetech.edu.sg">Alfred.Tan@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Zhi Yung TAY</td><td>Faculty</td><td><a href="mailto:ZhiYung.Tay@singaporetech.edu.sg">ZhiYung.Tay@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Hiong Yap GAN</td><td>Faculty</td><td><a href="mailto:HiongYap.Gan@singaporetech.edu.sg">HiongYap.Gan@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Steve JUSUF</td><td>Faculty</td><td><a href="mailto:Steve.Jusuf@singaporetech.edu.sg">Steve.Jusuf@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Phoebe GAO</td><td>Associate Professor</td><td><a href="mailto:Phoebe.Gao@singaporetech.edu.sg">Phoebe.Gao@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Ping LIAO</td><td>Associate Professor</td><td><a href="mailto:Ping.Liao@singaporetech.edu.sg">Ping.Liao@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Peter WASZECKI</td><td>Assistant Professor</td><td><a href="mailto:Peter.Waszecki@singaporetech.edu.sg">Peter.Waszecki@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+              <tr><td>Kuan Tak TAN</td><td>Faculty</td><td><a href="mailto:KuanTak.Tan@singaporetech.edu.sg">KuanTak.Tan@singaporetech.edu.sg</a></td><td><span class="tag tag-other">Engineering</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIM -->
+    <div class="section">
+      <div class="section-label">SIM Global Education</div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Partner University Programmes <span class="table-count">&mdash; ~500 faculty, no individual data captured</span></h3>
+        </div>
+        <div class="scroll-table" style="padding: 1.5rem;">
+          <div style="font-size: 0.85rem; color: #3f3f46; line-height: 1.7;">
+            <p style="margin-bottom: 1rem;">SIM partners with overseas universities for degree programmes. No in-house faculty directory available (site under maintenance). Target programme directors instead.</p>
+            <p style="margin-bottom: 0.5rem;"><strong style="color: #18181b;">Relevant programmes with definitive-answer courses:</strong></p>
+            <ul style="list-style: none; padding: 0;">
+              <li style="padding: 0.35rem 0; display: flex; gap: 0.5rem; align-items: center;"><span class="dot dot-yes" style="flex-shrink:0;"></span> BSc Computer Science (UoL) &mdash; algorithms, data structures, math</li>
+              <li style="padding: 0.35rem 0; display: flex; gap: 0.5rem; align-items: center;"><span class="dot dot-yes" style="flex-shrink:0;"></span> BSc Computing Science (UoW) &mdash; programming, databases</li>
+              <li style="padding: 0.35rem 0; display: flex; gap: 0.5rem; align-items: center;"><span class="dot dot-yes" style="flex-shrink:0;"></span> BSc Mathematics &amp; Economics (UoL) &mdash; calculus, statistics</li>
+              <li style="padding: 0.35rem 0; display: flex; gap: 0.5rem; align-items: center;"><span class="dot dot-yes" style="flex-shrink:0;"></span> BSc Accounting &amp; Finance (UoL) &mdash; financial accounting, quant methods</li>
+              <li style="padding: 0.35rem 0; display: flex; gap: 0.5rem; align-items: center;"><span class="dot dot-yes" style="flex-shrink:0;"></span> BSc Data Science &amp; Analytics (UoL) &mdash; statistics, ML</li>
+              <li style="padding: 0.35rem 0; display: flex; gap: 0.5rem; align-items: center;"><span class="dot dot-partial" style="flex-shrink:0;"></span> BSc Business (RMIT) &mdash; some quant modules</li>
+            </ul>
+            <p style="margin-top: 1rem; color: #a1a1aa; font-size: 0.8rem;">General contact: enquiry@sim.edu.sg &bull; ~16,000 students &bull; ~500 faculty</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Next Steps -->
+    <div class="section">
+      <div class="section-label">Next Steps</div>
+      <div class="action-card">
+        <h3>Complete the conquest database</h3>
+        <p>130+ faculty captured across NTU, SUTD, SMU, SIT. Key gaps remain in NUS, full SIT/SUTD lists, and SIM.</p>
+        <div class="action-grid">
+          <div class="action-item">
+            <strong>NUS &mdash; #1 priority</strong>
+            <span>Largest university in SG. Physics (~80+ faculty), CS, Math, Engineering all behind Incapsula WAF &mdash; manual browser lookup needed</span>
+          </div>
+          <div class="action-item">
+            <strong>Complete partial lists</strong>
+            <span>SUTD: 34 of 46 SMT remaining. SIT: WAF-blocked, visit singaporetech.edu.sg/directory/faculty in browser. SMU SCIS has ~55 tenure-track (20 captured)</span>
+          </div>
+          <div class="action-item">
+            <strong>Convert SUTD trial &amp; expand NTU</strong>
+            <span>SUTD trialling &mdash; follow up with Prof Poletti. NTU at $2K &mdash; expand from physics to math/CS departments</span>
+          </div>
+          <div class="action-item">
+            <strong>SIM &amp; private unis</strong>
+            <span>SIM: target programme directors for UoL/RMIT CS &amp; Math. PSB Academy: partners with Newcastle, La Trobe, Coventry for engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  function filterTable(tableId, query) {
+    const table = document.getElementById(tableId);
+    const rows = table.querySelectorAll('tbody tr');
+    const q = query.toLowerCase();
+    rows.forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+  </script>
+</body>
+</html>

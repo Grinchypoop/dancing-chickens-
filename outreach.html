@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outreach Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #fafafa;
+      color: #18181b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      padding: 1.25rem 3rem;
+      display: flex; align-items: center; gap: 2.5rem;
+      border-bottom: 1px solid #f0f0f0;
+      background: #fff; position: sticky; top: 0; z-index: 50;
+    }
+    nav .brand { font-weight: 600; font-size: 0.95rem; color: #18181b; margin-right: auto; letter-spacing: -0.3px; }
+    nav a { color: #a1a1aa; text-decoration: none; font-size: 0.82rem; font-weight: 500; padding: 0.4rem 0; border-bottom: 1.5px solid transparent; transition: all 0.2s; }
+    nav a.active { color: #18181b; border-bottom-color: #18181b; }
+    nav a:hover { color: #18181b; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 4rem; }
+
+    .page-header { margin-bottom: 3.5rem; }
+    .page-header h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
+    .page-header p { color: #71717a; font-size: 0.9rem; font-weight: 400; }
+
+    .section { margin-bottom: 3rem; }
+    .section-label {
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1.2px; color: #a1a1aa; margin-bottom: 1.25rem;
+    }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #e4e4e7; border-radius: 16px; overflow: hidden; }
+    .stat-item { background: #fff; padding: 2rem; }
+    .stat-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #a1a1aa; margin-bottom: 0.5rem; }
+    .stat-value { font-size: 2rem; font-weight: 700; letter-spacing: -1px; }
+    .stat-sub { font-size: 0.78rem; color: #71717a; margin-top: 0.35rem; }
+    .v-paid { color: #15803d; }
+    .v-trial { color: #a16207; }
+    .v-pending { color: #1d4ed8; }
+    .v-total { color: #18181b; }
+
+    /* Outreach table */
+    .table-wrap { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #f0f0f0; }
+    .table-header { padding: 1.5rem 1.5rem 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f4f4f5; }
+    .table-header h3 { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.3px; }
+    .table-count { font-size: 0.75rem; color: #a1a1aa; font-weight: 400; }
+    .search-box {
+      background: #fafafa; border: 1px solid #e4e4e7; color: #18181b;
+      padding: 0.45rem 0.75rem; border-radius: 8px; font-size: 0.8rem; width: 220px;
+      font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s;
+    }
+    .search-box:focus { border-color: #a1a1aa; }
+    .search-box::placeholder { color: #d4d4d8; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      text-align: left; font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.8px; color: #a1a1aa; padding: 0.75rem 1.5rem;
+      border-bottom: 1px solid #f4f4f5; position: sticky; top: 0; background: #fff; z-index: 1;
+    }
+    td { font-size: 0.82rem; padding: 0.75rem 1.5rem; border-bottom: 1px solid #fafafa; color: #3f3f46; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafafa; }
+    a { color: #18181b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    td a { color: #6366f1; }
+
+    /* Status badges */
+    .status {
+      display: inline-block; font-size: 0.6rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.8px; padding: 0.2rem 0.55rem; border-radius: 4px;
+    }
+    .status-paid { background: #f0fdf4; color: #15803d; }
+    .status-trial { background: #fefce8; color: #a16207; }
+    .status-pending { background: #eff6ff; color: #1d4ed8; }
+    .status-prospect { background: #f4f4f5; color: #71717a; }
+
+    /* Department tags */
+    .tag { display: inline-block; padding: 0.12rem 0.4rem; border-radius: 4px; font-size: 0.65rem; font-weight: 500; margin: 1px; letter-spacing: 0.2px; }
+    .tag-physics { background: #eff6ff; color: #1d4ed8; }
+    .tag-is { background: #f5f3ff; color: #6d28d9; }
+    .tag-acct { background: #fef2f2; color: #b91c1c; }
+    .tag-cs { background: #f0fdf4; color: #15803d; }
+    .tag-math { background: #fefce8; color: #a16207; }
+    .tag-eng { background: #fdf2f8; color: #be185d; }
+
+    /* Timeline */
+    .timeline { list-style: none; }
+    .timeline li {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #f4f4f5;
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .timeline li:last-child { border-bottom: none; }
+    .timeline-date {
+      font-size: 0.7rem; font-weight: 600; color: #a1a1aa; white-space: nowrap;
+      min-width: 80px; padding-top: 0.15rem;
+    }
+    .timeline-content { font-size: 0.82rem; color: #3f3f46; line-height: 1.6; }
+    .timeline-content strong { color: #18181b; font-weight: 600; }
+
+    /* Next steps */
+    .action-card {
+      background: #18181b; border-radius: 16px; padding: 2.5rem; color: #fafafa;
+    }
+    .action-card h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 0.5rem; }
+    .action-card > p { font-size: 0.85rem; color: #a1a1aa; line-height: 1.65; margin-bottom: 1.5rem; }
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .action-item {
+      background: rgba(255,255,255,0.06); border-radius: 10px; padding: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .action-item strong { font-size: 0.8rem; display: block; margin-bottom: 0.25rem; color: #e4e4e7; font-weight: 500; }
+    .action-item span { font-size: 0.75rem; color: #71717a; line-height: 1.5; }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      nav { padding: 0.9rem 1.25rem; gap: 1.25rem; }
+      nav .brand { font-size: 0.85rem; }
+      nav a { font-size: 0.75rem; }
+      .container { padding: 2rem 1.25rem 3rem; }
+      .page-header { margin-bottom: 2.5rem; }
+      .page-header h1 { font-size: 1.4rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .table-header { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+      .search-box { width: 100%; }
+      .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table { min-width: 700px; }
+      th, td { padding: 0.6rem 1rem; }
+      .action-card { padding: 1.75rem; }
+      .action-grid { grid-template-columns: 1fr; }
+      .timeline li { flex-direction: column; gap: 0.25rem; }
+    }
+    @media (max-width: 400px) {
+      nav { padding: 0.75rem 1rem; gap: 0.75rem; }
+      .container { padding: 1.5rem 1rem 2.5rem; }
+      .page-header h1 { font-size: 1.25rem; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">Marking Assistant</span>
+    <a href="index.html">Competitor Analysis</a>
+    <a href="market.html">Market</a>
+    <a href="conquest.html">Conquest</a>
+    <a href="outreach.html" class="active">Outreach</a>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Outreach Tracker</h1>
+      <p>Professors and universities contacted &mdash; Singapore focus, STEM &amp; Math departments</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="section">
+      <div class="section-label">Outreach Summary</div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-label">Paid</div>
+          <div class="stat-value v-paid">1</div>
+          <div class="stat-sub">$2,000 SGD &mdash; NTU</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Trialling</div>
+          <div class="stat-value v-trial">1</div>
+          <div class="stat-sub">SUTD &mdash; active trial</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Awaiting Reply</div>
+          <div class="stat-value v-pending">6</div>
+          <div class="stat-sub">SMU Accountancy &amp; SCIS</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Total Contacted</div>
+          <div class="stat-value v-total">8</div>
+          <div class="stat-sub">Across 3 universities</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outreach Table -->
+    <div class="section">
+      <div class="section-label">All Contacts</div>
+      <div class="table-wrap">
+        <div class="table-header">
+          <h3>Professor Outreach Log <span class="table-count">&mdash; 8 contacts</span></h3>
+          <input type="text" class="search-box" id="searchOutreach" placeholder="Search contacts..." oninput="filterTable('outreachTable', this.value)">
+        </div>
+        <table id="outreachTable">
+          <thead>
+            <tr>
+              <th>Professor</th>
+              <th>University</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th>Revenue</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dr Ho Shen Yong</strong></td>
+              <td>NTU</td>
+              <td><span class="tag tag-physics">Physics</span></td>
+              <td><span class="status status-paid">Paid</span></td>
+              <td style="font-weight: 600; color: #15803d;">$2,000</td>
+              <td>First paying customer. Principal Lecturer, SPMS.</td>
+            </tr>
+            <tr>
+              <td><strong>Dr Oka</strong></td>
+              <td>SUTD</td>
+              <td><span class="tag tag-physics">Physics</span> <span class="tag tag-is">Info Systems</span></td>
+              <td><span class="status status-trial">Trialling</span></td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+              <td>Active trial in progress.</td>
+            </tr>
+            <tr>
+              <td><strong>Dr An-Ping Lin (Aplin)</strong></td>
+              <td>SMU</td>
+              <td><span class="tag tag-acct">Accountancy</span></td>
+              <td><span class="status status-pending">Awaiting Reply</span></td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+              <td>Email sent. Assoc Prof of Accounting.</td>
+            </tr>
+            <tr>
+              <td><strong>Dr Andrew Lee</strong></td>
+              <td>SMU</td>
+              <td><span class="tag tag-acct">Accountancy</span></td>
+              <td><span class="status status-pending">Awaiting Reply</span></td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+              <td>Email sent. Assoc Prof of Accounting (Practice). Data Science &amp; Financial Reporting.</td>
+            </tr>
+            <tr>
+              <td><strong>Akshat Kumar</strong></td>
+              <td>SMU</td>
+              <td><span class="tag tag-cs">Computer Science</span></td>
+              <td><span class="status status-pending">Awaiting Reply</span></td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+              <td>Emailing now. Assoc Prof of CS, SCIS. AI &amp; Machine Learning.</td>
+            </tr>
+            <tr>
+              <td><strong>Alan Megargel</strong></td>
+              <td>SMU</td>
+              <td><span class="tag tag-is">Info Systems</span></td>
+              <td><span class="status status-pending">Awaiting Reply</span></td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+              <td>Emailing now. Assoc Prof of IS (Practice), SCIS. Digital Banking &amp; FinTech.</td>
+            </tr>
+            <tr>
+              <td><strong>Aldy Gunawan</strong></td>
+              <td>SMU</td>
+              <td><span class="tag tag-cs">Computer Science</span></td>
+              <td><span class="status status-pending">Awaiting Reply</span></td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+              <td>Emailing now. Assoc Prof of CS (Practice), SCIS. Operations Research &amp; Optimization.</td>
+            </tr>
+            <tr>
+              <td><strong>Antoine Ledent</strong></td>
+              <td>SMU</td>
+              <td><span class="tag tag-cs">Computer Science</span></td>
+              <td><span class="status status-pending">Awaiting Reply</span></td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+              <td>Emailing now. Asst Prof of CS, SCIS. Machine Learning &amp; Statistical Learning.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- By University -->
+    <div class="section">
+      <div class="section-label">Breakdown by University</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>University</th>
+              <th>Departments Targeted</th>
+              <th>Contacts</th>
+              <th>Paid</th>
+              <th>Trialling</th>
+              <th>Pending</th>
+              <th>Revenue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>NTU</strong></td>
+              <td><span class="tag tag-physics">Physics</span></td>
+              <td>1</td>
+              <td style="color: #15803d; font-weight: 600;">1</td>
+              <td>0</td>
+              <td>0</td>
+              <td style="font-weight: 600; color: #15803d;">$2,000</td>
+            </tr>
+            <tr>
+              <td><strong>SUTD</strong></td>
+              <td><span class="tag tag-physics">Physics</span> <span class="tag tag-is">Info Systems</span></td>
+              <td>1</td>
+              <td>0</td>
+              <td style="color: #a16207; font-weight: 600;">1</td>
+              <td>0</td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+            </tr>
+            <tr>
+              <td><strong>SMU</strong></td>
+              <td><span class="tag tag-acct">Accountancy</span> <span class="tag tag-cs">Computer Science</span> <span class="tag tag-is">Info Systems</span></td>
+              <td>6</td>
+              <td>0</td>
+              <td>0</td>
+              <td style="color: #1d4ed8; font-weight: 600;">6</td>
+              <td style="color: #a1a1aa;">&mdash;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Activity Timeline -->
+    <div class="section">
+      <div class="section-label">Activity Timeline</div>
+      <div class="table-wrap">
+        <ul class="timeline">
+          <li>
+            <span class="timeline-date">Week of May 4</span>
+            <div class="timeline-content">
+              <strong>SMU Accountancy &amp; SCIS</strong> &mdash; Reached out to Dr An-Ping Lin and Dr Andrew Lee (Accountancy), plus Akshat Kumar, Alan Megargel, Aldy Gunawan, and Antoine Ledent (SCIS). Waiting for email responses. Expanding across multiple SMU departments.
+            </div>
+          </li>
+          <li>
+            <span class="timeline-date">Earlier</span>
+            <div class="timeline-content">
+              <strong>SUTD</strong> &mdash; Dr Oka began trialling the product. Physics / Information Systems department.
+            </div>
+          </li>
+          <li>
+            <span class="timeline-date">Earlier</span>
+            <div class="timeline-content">
+              <strong>NTU</strong> &mdash; Dr Ho Shen Yong became first paying customer. $2,000 SGD. Physics department, SPMS.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Next Steps -->
+    <div class="section">
+      <div class="section-label">Next Steps</div>
+      <div class="action-card">
+        <h3>This week &mdash; Singapore push</h3>
+        <p>Focus on closing pending SMU contacts and expanding outreach across STEM and math departments in all SG universities.</p>
+        <div class="action-grid">
+          <div class="action-item">
+            <strong>Follow up SMU Accountancy</strong>
+            <span>Dr Aplin and Dr Andrew Lee &mdash; awaiting email replies. Follow up if no response by end of week.</span>
+          </div>
+          <div class="action-item">
+            <strong>Convert SUTD trial</strong>
+            <span>Dr Oka is trialling &mdash; check in on progress and push toward paid conversion.</span>
+          </div>
+          <div class="action-item">
+            <strong>Expand NTU departments</strong>
+            <span>Dr Ho is paid in Physics. Target Math, CS, and other SPMS departments next.</span>
+          </div>
+          <div class="action-item">
+            <strong>NUS outreach</strong>
+            <span>Largest physics department in SG. #1 priority prospect &mdash; identify key contacts.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  function filterTable(tableId, query) {
+    const table = document.getElementById(tableId);
+    const rows = table.querySelectorAll('tbody tr');
+    const q = query.toLowerCase();
+    rows.forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+  </script>
+</body>
+</html>
